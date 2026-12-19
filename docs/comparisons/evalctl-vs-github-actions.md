@@ -1,12 +1,12 @@
 ---
-title: evalctl and GitHub Actions
+title: evalctl vs GitHub Actions
 description: Why continuous integration alone can't grade an agent run, and how evalctl turns one into a pass/fail check with per-case detail.
 bucket: project
 order: 9
 draft: false
 ---
 
-# evalctl and GitHub Actions
+# evalctl vs GitHub Actions
 
 You already run CI. So the question isn't "evalctl instead of GitHub Actions" — it
 is "what runs inside the job to grade an agent's work?" CI runs commands and turns
@@ -106,5 +106,5 @@ take `--json` and isn't paginated.
 - evalctl replay and portable run directory: [Replay](/docs/replay/)
 - evalctl scorers (what produces the pass/fail):
   [Scorers and command scorers](/docs/command-scorers/)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

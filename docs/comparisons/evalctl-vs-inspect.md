@@ -1,12 +1,12 @@
 ---
-title: evalctl and Inspect
-description: When to use evalctl, a single CLI the agent drives to check one change, and when to use Inspect, a full evaluation framework for running models and agents across datasets.
+title: evalctl vs Inspect
+description: evalctl is a single CLI the agent drives to check one change. Inspect is a framework for evaluating models and agents across datasets.
 bucket: project
 order: 6
 draft: false
 ---
 
-# evalctl and Inspect
+# evalctl vs Inspect
 
 Both tools evaluate AI systems, both run from the command line, and both can
 score with plain checks or a model judge. So they overlap more than most pairs on
@@ -143,5 +143,5 @@ underneath a framework like Inspect, not a replacement for it.
   module in that commit.
 - Inspect sandbox providers (Docker, local, remote), from the package's sandbox
   module in that commit.
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

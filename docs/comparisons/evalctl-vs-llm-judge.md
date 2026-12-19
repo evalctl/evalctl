@@ -1,12 +1,12 @@
 ---
-title: evalctl and LLM-as-judge
+title: evalctl vs LLM-as-judge
 description: When a deterministic check beats asking another model, when a judge still earns its place, and why evalctl grades with fixed checks first.
 bucket: project
 order: 8
 draft: false
 ---
 
-# evalctl and LLM-as-judge
+# evalctl vs LLM-as-judge
 
 A common way to grade an AI agent is to ask another model: "did this agent do a
 good job?" That is LLM-as-judge. It is quick to set up and it fits questions that
@@ -99,5 +99,5 @@ judge that is the *sole* reason a run passed is a gate an agent can move.
 - evalctl scorers and command scorers (deterministic built-ins; judge as a
   command scorer; LLM-as-judge on the roadmap):
   [Scorers and command scorers](/docs/command-scorers/)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

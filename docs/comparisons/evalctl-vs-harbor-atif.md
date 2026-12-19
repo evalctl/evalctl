@@ -1,6 +1,6 @@
 ---
 title: evalctl and Harbor ATIF
-description: When to use evalctl, a local command-line check that runs your agent and scores what it did to a workspace, and when to use Harbor's Agent Trajectory Interchange Format (ATIF), a JSON format for recording an agent's steps. Different layers, not rivals.
+description: evalctl runs your agent and scores what it did to a workspace. Harbor's ATIF is a JSON format for recording an agent's steps. Different layers.
 bucket: project
 order: 19
 draft: false
@@ -131,7 +131,7 @@ complementary jobs, not a race.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
-- [evalctl and Harbor](/docs/comparisons/evalctl-vs-harbor/) — the local check next
+- [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — the local check next
   to Harbor's container-based benchmark harness.
 
 ## Sources
@@ -140,5 +140,5 @@ complementary jobs, not a race.
   interaction histories, for debugging/visualization/SFT/RL), `harbor-framework/harbor`
   main at commit `71c77fd`, 2026-09-20:
   [rfcs/0001-trajectory-format.md](https://github.com/harbor-framework/harbor/blob/71c77fdd119df12eb6ab56e5bc0f29bf62fad338/rfcs/0001-trajectory-format.md)
-- evalctl scope: [How evalctl compares](/docs/comparison/),
+- evalctl scope: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

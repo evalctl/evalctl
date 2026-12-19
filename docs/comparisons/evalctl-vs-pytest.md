@@ -1,12 +1,12 @@
 ---
-title: evalctl and pytest
+title: evalctl vs pytest
 description: Why a passing test suite doesn't tell you whether your agent did the right thing, and where evalctl fits around the tests you already have.
 bucket: project
 order: 7
 draft: false
 ---
 
-# evalctl and pytest
+# evalctl vs pytest
 
 You already have pytest. So a fair question is: to check an AI agent's work, why
 not just run the tests? The short answer is that pytest checks whether the code is
@@ -90,5 +90,5 @@ directory another machine can re-score offline.
 - evalctl scorers and command scorers (deterministic checks; running your suite as
   a scorer): [Scorers and command scorers](/docs/command-scorers/)
 - evalctl quickstart (runner and suite shape): [Quickstart](/docs/quickstart/)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

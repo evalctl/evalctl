@@ -1,12 +1,12 @@
 ---
-title: evalctl and lm-evaluation-harness
-description: When to use evalctl, a local command-line check that scores what your agent did to a workspace, and when to use lm-evaluation-harness, the standard framework for measuring a language model's capability on fixed academic benchmarks.
+title: evalctl vs lm-evaluation-harness
+description: evalctl scores what your agent did to a workspace. lm-evaluation-harness measures a language model on fixed academic benchmarks.
 bucket: project
 order: 18
 draft: false
 ---
 
-# evalctl and lm-evaluation-harness
+# evalctl vs lm-evaluation-harness
 
 These two tools are easy to keep apart once you name what each one measures.
 lm-evaluation-harness measures how capable a language model is on fixed academic
@@ -135,5 +135,5 @@ your repo. One measures the model; the other measures the agent's effect on your
 - lm-evaluation-harness repository (60+ benchmarks, request types, public prompts,
   Open LLM Leaderboard backend), main at commit `d6de816`, 2026-09-20:
   [github.com/EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520)
-- evalctl scope: [How evalctl compares](/docs/comparison/),
+- evalctl scope: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

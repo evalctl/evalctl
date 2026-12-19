@@ -1,12 +1,12 @@
 ---
-title: evalctl and DeepEval
+title: evalctl vs DeepEval
 description: When to use evalctl to check what your agent did to a workspace, and when to use DeepEval to score the quality of an LLM or RAG application's outputs.
 bucket: project
 order: 4
 draft: false
 ---
 
-# evalctl and DeepEval
+# evalctl vs DeepEval
 
 Both tools evaluate AI systems, and both run locally, so they get compared. They
 score different things. DeepEval scores the quality of what a model or agent
@@ -140,5 +140,5 @@ quality of what was said, and the correctness of what was done.
   [deepeval.com/docs/introduction](https://deepeval.com/docs/introduction)
 - DeepEval metrics (LLM-as-a-judge default, deterministic options, test-case
   fields): [deepeval.com/docs/metrics-introduction](https://deepeval.com/docs/metrics-introduction)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

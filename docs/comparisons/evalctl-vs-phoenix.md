@@ -1,12 +1,12 @@
 ---
-title: evalctl and Arize Phoenix
-description: When to use evalctl, a local command-line check that scores what your agent did, and when to use Arize Phoenix, an open-source observability platform that traces LLM applications and evaluates their spans.
+title: evalctl vs Arize Phoenix
+description: evalctl is a local CLI that scores what your agent did. Arize Phoenix is an open-source platform that traces LLM apps and evaluates their spans.
 bucket: project
 order: 14
 draft: false
 ---
 
-# evalctl and Arize Phoenix
+# evalctl vs Arize Phoenix
 
 Both tools evaluate AI work, and both can grade a run with fixed checks or an AI
 judge. So they look like alternatives. They sit at different layers. Phoenix is an
@@ -148,5 +148,5 @@ server.
   [arize.com/docs/phoenix](https://arize.com/docs/phoenix)
 - Phoenix repository, main at commit `767847c`, 2026-09-20:
   [github.com/Arize-ai/phoenix](https://github.com/Arize-ai/phoenix/tree/767847c3386492f9783b623cf78e3eee47d0cea3)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

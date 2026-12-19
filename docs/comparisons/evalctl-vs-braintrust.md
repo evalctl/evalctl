@@ -1,12 +1,12 @@
 ---
-title: evalctl and Braintrust
-description: When to use evalctl, a local command-line check that scores what your agent did, and when to use Braintrust, a hosted platform for running evaluations, storing datasets, and comparing experiments across a team.
+title: evalctl vs Braintrust
+description: evalctl is a local CLI that scores what your agent did. Braintrust is a hosted platform for evals, datasets and team experiments. When to use each.
 bucket: project
 order: 11
 draft: false
 ---
 
-# evalctl and Braintrust
+# evalctl vs Braintrust
 
 Both tools evaluate AI work, and both let you score a run with fixed checks or an
 AI judge. So they look like alternatives. They sit at different layers. Braintrust
@@ -156,5 +156,5 @@ artifact than a Braintrust experiment stored in the cloud.
   [github.com/braintrustdata/braintrust-sdk-javascript](https://github.com/braintrustdata/braintrust-sdk-javascript/tree/2c77318f7f39b038315a8fd05c0ce25fe5714de7)
 - Braintrust `autoevals` scorers (exact match, LLM-as-judge):
   [github.com/braintrustdata/autoevals](https://github.com/braintrustdata/autoevals)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

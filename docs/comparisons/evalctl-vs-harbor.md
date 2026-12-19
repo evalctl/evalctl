@@ -1,12 +1,12 @@
 ---
-title: evalctl and Harbor
-description: When to use evalctl, a local command-line check that scores what your agent did, and when to use Harbor, a container-based harness for running agent benchmarks at scale.
+title: evalctl vs Harbor
+description: evalctl is a local CLI that scores what your agent did. Harbor is a container-based harness for agent benchmarks at scale. When to use each.
 bucket: project
 order: 3
 draft: false
 ---
 
-# evalctl and Harbor
+# evalctl vs Harbor
 
 Both tools install with `pip`, both evaluate what an agent did rather than the
 text a model returned, and both score with plain checks by default. So they look
@@ -149,5 +149,5 @@ different artifact than a Harbor trial in a sandboxed benchmark task.
   [tutorials/create-a-task](https://docs.harborframework.com/tutorials/create-a-task.md)
 - LangChain's Harbor integration:
   [langchain.com/blog/unified-stack-for-evaluating-agents](https://www.langchain.com/blog/unified-stack-for-evaluating-agents)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

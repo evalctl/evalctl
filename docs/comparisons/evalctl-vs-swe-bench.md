@@ -1,12 +1,12 @@
 ---
-title: evalctl and SWE-bench
-description: When to use evalctl, a local command-line check that scores what your agent did to your own repo, and when to use SWE-bench, a fixed public benchmark that measures how many curated GitHub issues an agent can resolve.
+title: evalctl vs SWE-bench
+description: evalctl scores what your agent did to your own repo. SWE-bench is a fixed public benchmark of curated GitHub issues. When to use each.
 bucket: project
 order: 17
 draft: false
 ---
 
-# evalctl and SWE-bench
+# evalctl vs SWE-bench
 
 Both tools run a coding agent and then check the code it produced. So they get
 compared. One is a benchmark; the other is a tool. SWE-bench measures how many
@@ -147,5 +147,5 @@ whether today's change is good on your own code.
 - SWE-bench repository (2,294 instances, FAIL_TO_PASS/PASS_TO_PASS, Docker harness,
   resource requirements), main at commit `02e7a74`, 2026-09-20:
   [github.com/SWE-bench/SWE-bench](https://github.com/SWE-bench/SWE-bench/tree/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

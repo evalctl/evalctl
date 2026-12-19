@@ -1,12 +1,12 @@
 ---
-title: evalctl and W&B Weave
-description: When to use evalctl, a local command-line check that scores what your agent did, and when to use Weights & Biases Weave, which logs LLM traces and evaluations to the W&B platform for a team.
+title: evalctl vs W&B Weave
+description: evalctl is a local CLI that scores what your agent did. W&B Weave logs LLM traces and evaluations to the Weights & Biases platform for a team.
 bucket: project
 order: 15
 draft: false
 ---
 
-# evalctl and W&B Weave
+# evalctl vs W&B Weave
 
 Both tools evaluate AI work, and both can grade a run with fixed checks or an AI
 judge. So they look like alternatives. They sit at different layers. Weave logs
@@ -144,5 +144,5 @@ your own repo — a different artifact than a Weave evaluation held in the W&B p
   [docs.wandb.ai/weave/guides/core-types/evaluations](https://docs.wandb.ai/weave/guides/core-types/evaluations)
 - Weave repository, main at commit `e49e576`, 2026-09-20:
   [github.com/wandb/weave](https://github.com/wandb/weave/tree/e49e576bde9602d19d505279949803c1b7b34f79)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

@@ -1,12 +1,12 @@
 ---
-title: evalctl and Guardrails (Guardrails AI, NeMo Guardrails)
-description: When to use evalctl, a local command-line check that runs your agent and scores what it did to a workspace, and when to use runtime guardrails like Guardrails AI or NeMo Guardrails, which validate an LLM's inputs and outputs live in the request path. Different jobs.
+title: evalctl vs Guardrails AI, NeMo Guardrails
+description: evalctl runs your agent and scores what it did to a workspace. Guardrails AI and NeMo Guardrails check LLM inputs and outputs live, in the request path.
 bucket: project
 order: 21
 draft: false
 ---
 
-# evalctl and Guardrails (Guardrails AI, NeMo Guardrails)
+# evalctl vs Guardrails AI, NeMo Guardrails
 
 These solve different problems. A guardrail sits in the request path and checks an
 LLM's input or output **while your app is running**, to block or fix a bad
@@ -136,7 +136,7 @@ removes the need for the other.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
-- [evalctl and LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
+- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
   check beats asking another model, and when a judge still earns its place.
 
 ## Sources
@@ -148,5 +148,5 @@ removes the need for the other.
   `NVIDIA-NeMo/Guardrails` `develop` at commit `54692ca`, release 0.24.1,
   2026-09-20:
   [github.com/NVIDIA-NeMo/Guardrails](https://github.com/NVIDIA-NeMo/Guardrails/tree/54692ca7fbb1d97855d8991e97dcaa6fd1a1ae16)
-- evalctl scope: [How evalctl compares](/docs/comparison/),
+- evalctl scope: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

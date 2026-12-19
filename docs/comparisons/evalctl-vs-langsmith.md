@@ -1,12 +1,12 @@
 ---
-title: evalctl and LangSmith
-description: When to use evalctl, a local command-line check that scores what your agent did, and when to use LangSmith, a hosted platform for tracing, datasets, and running evaluations across a team.
+title: evalctl vs LangSmith
+description: evalctl is a local CLI that scores what your agent did. LangSmith is a hosted platform for tracing, datasets and evaluations across a team.
 bucket: project
 order: 10
 draft: false
 ---
 
-# evalctl and LangSmith
+# evalctl vs LangSmith
 
 Both tools evaluate AI work, and both let you score a run against fixed checks or
 an AI judge. So people ask which one to pick. They sit at different layers.
@@ -153,5 +153,5 @@ artifact than a LangSmith experiment stored in a workspace.
   [docs.langchain.com/langsmith/self-hosted](https://docs.langchain.com/langsmith/self-hosted)
 - LangSmith SDK, main at commit `55d31d2`, 2026-09-20:
   [github.com/langchain-ai/langsmith-sdk](https://github.com/langchain-ai/langsmith-sdk/tree/55d31d21d8417d55b705941cb0205fc1f6487858)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

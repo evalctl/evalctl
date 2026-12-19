@@ -1,12 +1,12 @@
 ---
-title: evalctl and OpenAI Evals
+title: evalctl vs OpenAI Evals
 description: When to use evalctl to check what your agent did to a workspace, and when to use OpenAI Evals to grade a model's answers against a dataset.
 bucket: project
 order: 5
 draft: false
 ---
 
-# evalctl and OpenAI Evals
+# evalctl vs OpenAI Evals
 
 Both tools evaluate AI systems from the command line, so they get compared. They
 test different things. OpenAI Evals grades a model's **answer** against reference
@@ -135,5 +135,5 @@ whether the agent acted correctly.
 - OpenAI Evals templates (basic deterministic templates, model-graded template,
   completion `a` vs answers `B`):
   [docs/eval-templates.md](https://github.com/openai/evals/blob/8eac7a7de5215c907fbddc30efdaf316913eccdd/docs/eval-templates.md)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

@@ -1,11 +1,11 @@
 ---
-title: How evalctl compares
+title: evalctl vs promptfoo
 description: When to use evalctl to check what your agent did to a workspace, and when to use promptfoo to test the text a model returns.
 bucket: project
-order: 1
+order: 2
 ---
 
-# How evalctl compares
+# evalctl vs promptfoo
 
 evalctl and promptfoo are both local eval tools you run from the command line, so
 they get compared. They test different units. promptfoo tests the **text a model

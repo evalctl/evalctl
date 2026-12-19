@@ -1,8 +1,8 @@
 ---
 title: Tools for evaluating AI agents, compared
-description: How evalctl relates to prompt evaluators, agent-eval platforms, benchmarks, and observability tools — and when to reach for each.
+description: How evalctl compares with promptfoo, Braintrust, LangSmith, Langfuse, Harbor, Inspect and other agent evaluation tools, and when to use each.
 bucket: project
-order: 2
+order: 1
 draft: false
 ---
 
@@ -66,50 +66,50 @@ not where it is different.
 
 ## Detailed comparisons
 
-- [evalctl and Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check
+- [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check
   pointed at your own repo, next to a container-based harness for benchmark runs
   at scale.
-- [evalctl and DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
+- [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
   agent did to a workspace, next to scoring the quality of an LLM or RAG
   application's outputs.
-- [evalctl and OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local
+- [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local
   check on your repo, next to grading a model's answers against a dataset.
-- [evalctl and Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
+- [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
   agent drives, next to a full framework for running models and agents across
   datasets.
-- [evalctl and promptfoo](/docs/comparison/) — scoring what an agent did, next to
+- [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/) — scoring what an agent did, next to
   scoring the text a model returned.
-- [evalctl and pytest](/docs/comparisons/evalctl-vs-pytest/) — why a passing test
+- [evalctl vs pytest](/docs/comparisons/evalctl-vs-pytest/) — why a passing test
   suite doesn't tell you what the agent did to make it pass.
-- [evalctl and LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a
+- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a
   fixed check beats asking another model, and when a judge still earns its place.
-- [evalctl and GitHub Actions](/docs/comparisons/evalctl-vs-github-actions/) — how
+- [evalctl vs GitHub Actions](/docs/comparisons/evalctl-vs-github-actions/) — how
   to turn an agent run into a pass/fail check with per-case detail in CI.
-- [evalctl and LangSmith](/docs/comparisons/evalctl-vs-langsmith/) — a local check
+- [evalctl vs LangSmith](/docs/comparisons/evalctl-vs-langsmith/) — a local check
   that leaves a committable file, next to a hosted platform for datasets, team
   history, and production traces.
-- [evalctl and Braintrust](/docs/comparisons/evalctl-vs-braintrust/) — a local
+- [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/) — a local
   check pointed at your own repo, next to a hosted platform for dataset
   evaluations and comparable experiments.
-- [evalctl and Patronus](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
+- [evalctl vs Patronus](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
   agent did to a workspace, next to a hosted platform whose SDK scores LLM output
   quality with managed and custom evaluators.
-- [evalctl and Langfuse](/docs/comparisons/evalctl-vs-langfuse/) — a local check
+- [evalctl vs Langfuse](/docs/comparisons/evalctl-vs-langfuse/) — a local check
   that leaves a committable file, next to an open-source observability platform
   that traces an application and evaluates it.
-- [evalctl and Arize Phoenix](/docs/comparisons/evalctl-vs-phoenix/) — a single
+- [evalctl vs Arize Phoenix](/docs/comparisons/evalctl-vs-phoenix/) — a single
   local command, next to an observability server that traces a run step by step
   and scores its spans.
-- [evalctl and W&B Weave](/docs/comparisons/evalctl-vs-weave/) — scoring what an
+- [evalctl vs W&B Weave](/docs/comparisons/evalctl-vs-weave/) — scoring what an
   agent did to a workspace, next to logging dataset evaluations and traces to the
   Weights & Biases platform.
-- [evalctl and TruLens](/docs/comparisons/evalctl-vs-trulens/) — scoring what an
+- [evalctl vs TruLens](/docs/comparisons/evalctl-vs-trulens/) — scoring what an
   agent did to a workspace, next to scoring an application's generated text with
   local feedback functions.
-- [evalctl and SWE-bench](/docs/comparisons/evalctl-vs-swe-bench/) — a reusable
+- [evalctl vs SWE-bench](/docs/comparisons/evalctl-vs-swe-bench/) — a reusable
   gate on your own repo, next to a fixed public benchmark that scores agents on
   curated GitHub issues with their own tests.
-- [evalctl and lm-evaluation-harness](/docs/comparisons/evalctl-vs-lm-eval-harness/)
+- [evalctl vs lm-evaluation-harness](/docs/comparisons/evalctl-vs-lm-eval-harness/)
   — scoring what an agent did to a workspace, next to measuring a model's
   capability on fixed academic benchmarks.
 - [evalctl and Harbor ATIF](/docs/comparisons/evalctl-vs-harbor-atif/) — running
@@ -117,7 +117,7 @@ not where it is different.
 - [evalctl and Letta Trajectory](/docs/comparisons/evalctl-vs-letta-trajectory/) —
   running and scoring an agent, next to a token-efficient format that records a
   run for another agent to read.
-- [evalctl and Guardrails](/docs/comparisons/evalctl-vs-guardrails/) — an offline
+- [evalctl vs Guardrails](/docs/comparisons/evalctl-vs-guardrails/) — an offline
   gate on what an agent did, next to Guardrails AI and NeMo Guardrails validating
   an LLM's inputs and outputs live in the request path.
 

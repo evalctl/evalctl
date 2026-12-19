@@ -1,12 +1,12 @@
 ---
-title: evalctl and Patronus
-description: When to use evalctl, a local command-line check that scores what your agent did to a workspace, and when to use Patronus, a hosted platform whose SDK scores LLM outputs with managed and custom evaluators.
+title: evalctl vs Patronus
+description: evalctl is a local CLI that scores what your agent did. Patronus is a hosted platform whose SDK scores LLM outputs with managed evaluators.
 bucket: project
 order: 12
 draft: false
 ---
 
-# evalctl and Patronus
+# evalctl vs Patronus
 
 Both tools evaluate AI work, and both let you score a run with a fixed check or an
 AI grader. So people ask which one to pick. They sit at different layers. Patronus
@@ -171,5 +171,5 @@ artifact than a Patronus experiment stored in the platform.
   [patronus-ai.github.io/patronus-py/getting-started/initialization](https://patronus-ai.github.io/patronus-py/getting-started/initialization/)
 - Experiments framework (evaluators over a dataset):
   [patronus-ai.github.io/patronus-py/experiments/introduction](https://patronus-ai.github.io/patronus-py/experiments/introduction/)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

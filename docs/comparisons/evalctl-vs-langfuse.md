@@ -1,12 +1,12 @@
 ---
-title: evalctl and Langfuse
-description: When to use evalctl, a local command-line check that scores what your agent did, and when to use Langfuse, an open-source observability platform that traces LLM applications and evaluates them across a team.
+title: evalctl vs Langfuse
+description: evalctl is a local CLI that scores what your agent did. Langfuse is an open-source platform that traces LLM apps and evaluates them for a team.
 bucket: project
 order: 13
 draft: false
 ---
 
-# evalctl and Langfuse
+# evalctl vs Langfuse
 
 Both tools evaluate AI work, and both can grade a run with fixed checks or an AI
 judge. So they look like alternatives. They sit at different layers. Langfuse is a
@@ -151,5 +151,5 @@ in the platform's databases.
   [langfuse.com/self-hosting](https://langfuse.com/self-hosting)
 - Langfuse repository, main at commit `816e69d`, 2026-09-20:
   [github.com/langfuse/langfuse](https://github.com/langfuse/langfuse/tree/816e69d4e21fdab9c32aa3872e1583aa03050297)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

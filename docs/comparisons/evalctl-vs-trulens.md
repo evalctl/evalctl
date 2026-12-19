@@ -1,12 +1,12 @@
 ---
-title: evalctl and TruLens
-description: When to use evalctl, a local command-line check that scores what your agent did, and when to use TruLens, a local open-source library that scores LLM application outputs with feedback functions.
+title: evalctl vs TruLens
+description: evalctl is a local CLI that scores what your agent did. TruLens is an open-source library that scores LLM app outputs with feedback functions.
 bucket: project
 order: 16
 draft: false
 ---
 
-# evalctl and TruLens
+# evalctl vs TruLens
 
 Both tools are open source, install with `pip`, and run on your own machine with no
 account. So they are closer than most of the tools on this site. They still measure
@@ -141,5 +141,5 @@ the other checks the output. They answer different questions about the same syst
   [trulens.org/getting_started](https://www.trulens.org/getting_started/)
 - TruLens repository, main at commit `33e4f66`, 2026-09-20:
   [github.com/truera/trulens](https://github.com/truera/trulens/tree/33e4f66126decd9db4161e6fc29b7e542106149a)
-- evalctl scope and sandboxing: [How evalctl compares](/docs/comparison/),
+- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)

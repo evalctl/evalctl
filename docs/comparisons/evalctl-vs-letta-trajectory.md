@@ -1,6 +1,6 @@
 ---
 title: evalctl and Letta Trajectory
-description: When to use evalctl, a local command-line check that runs your agent and scores what it did to a workspace, and when to use Letta's Trajectory, a token-efficient format for recording an agent's run so another agent can read it. Different layers, not rivals.
+description: evalctl runs your agent and scores what it did to a workspace. Letta's Trajectory is a token-efficient format for recording an agent's run.
 bucket: project
 order: 20
 draft: false
@@ -141,5 +141,5 @@ change is good. Recording a run and grading a run are complementary, not a race.
   `letta-ai/trajectory` main at commit `21ae92d`, 2026-09-20:
   [github.com/letta-ai/trajectory](https://github.com/letta-ai/trajectory/tree/21ae92d10579499b183d93929c85da0b91233167),
   [announcement](https://www.letta.com/blog/trajectory)
-- evalctl scope: [How evalctl compares](/docs/comparison/),
+- evalctl scope: [Tools for evaluating AI agents, compared](/docs/comparisons/),
   [Security and sandboxing](/docs/security/)
