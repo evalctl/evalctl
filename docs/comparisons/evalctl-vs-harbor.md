@@ -137,6 +137,9 @@ different artifact than a Harbor trial in a sandboxed benchmark task.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs HUD](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
+  your own repo before merge, next to an SDK and platform for building environments
+  to evaluate and train agents across models.
 - [evalctl vs SWE-bench](/docs/comparisons/evalctl-vs-swe-bench/) — a reusable gate
   on your own repo, next to a fixed public benchmark that scores agents on curated
   GitHub issues with their own tests.

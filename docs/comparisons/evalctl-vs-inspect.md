@@ -133,6 +133,9 @@ underneath a framework like Inspect, not a replacement for it.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs HUD](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
+  your own repo before merge, next to an SDK and platform for building environments
+  to evaluate and train agents across models.
 - [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check pointed
   at your own repo, next to a container-based harness for benchmark runs at scale.
 - [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local

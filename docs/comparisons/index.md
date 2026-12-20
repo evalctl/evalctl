@@ -69,6 +69,9 @@ not where it is different.
 - [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check
   pointed at your own repo, next to a container-based harness for benchmark runs
   at scale.
+- [evalctl vs HUD](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
+  your own repo before merge, next to an SDK and platform for building environments
+  to evaluate and train agents across models.
 - [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
   agent did to a workspace, next to scoring the quality of an LLM or RAG
   application's outputs.
