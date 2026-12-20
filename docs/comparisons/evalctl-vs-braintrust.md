@@ -147,7 +147,16 @@ artifact than a Braintrust experiment stored in the cloud.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
-- [Braintrust alternatives](/docs/comparisons/braintrust-alternatives/): other tools, sorted by the job you need done.
+- [Braintrust alternatives](/docs/comparisons/braintrust-alternatives/) — other tools, sorted by the job you need done.
+- [evalctl vs LangSmith](/docs/comparisons/evalctl-vs-langsmith/) — a local check
+  that leaves a committable file, next to a hosted platform for datasets, team
+  history, and production traces.
+- [evalctl vs W&B Weave](/docs/comparisons/evalctl-vs-weave/) — scoring what an
+  agent did to a workspace, next to logging dataset evaluations and traces to the
+  Weights & Biases platform.
+- [evalctl vs Langfuse](/docs/comparisons/evalctl-vs-langfuse/) — a local check that
+  leaves a committable file, next to an open-source observability platform that
+  traces an application and evaluates it.
 
 ## Sources
 

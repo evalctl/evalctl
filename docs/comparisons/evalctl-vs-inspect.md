@@ -133,6 +133,13 @@ underneath a framework like Inspect, not a replacement for it.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check pointed
+  at your own repo, next to a container-based harness for benchmark runs at scale.
+- [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local
+  check on your repo, next to grading a model's answers against a dataset.
+- [evalctl vs lm-evaluation-harness](/docs/comparisons/evalctl-vs-lm-eval-harness/)
+  — scoring what an agent did to a workspace, next to measuring a model's capability
+  on fixed academic benchmarks.
 
 ## Sources
 

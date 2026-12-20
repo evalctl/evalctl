@@ -137,6 +137,12 @@ your own repo — a different artifact than a Weave evaluation held in the W&B p
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/) — a local check
+  pointed at your own repo, next to a hosted platform for dataset evaluations and
+  comparable experiments.
+- [evalctl vs LangSmith](/docs/comparisons/evalctl-vs-langsmith/) — a local check
+  that leaves a committable file, next to a hosted platform for datasets, team
+  history, and production traces.
 
 ## Sources
 

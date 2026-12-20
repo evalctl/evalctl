@@ -156,6 +156,12 @@ artifact than a Patronus experiment stored in the platform.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/) — a local check
+  pointed at your own repo, next to a hosted platform for dataset evaluations and
+  comparable experiments.
+- [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
+  agent did to a workspace, next to scoring the quality of an LLM or RAG
+  application's outputs.
 
 ## Sources
 

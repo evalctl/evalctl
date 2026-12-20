@@ -134,6 +134,11 @@ the other checks the output. They answer different questions about the same syst
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
+  agent did to a workspace, next to scoring the quality of an LLM or RAG
+  application's outputs.
+- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
+  check beats asking another model, and when a judge still earns its place.
 
 ## Sources
 

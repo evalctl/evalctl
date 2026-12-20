@@ -84,6 +84,10 @@ directory another machine can re-score offline.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs GitHub Actions](/docs/comparisons/evalctl-vs-github-actions/) — how to
+  turn an agent run into a pass/fail check with per-case detail in CI.
+- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
+  check beats asking another model, and when a judge still earns its place.
 
 ## Sources
 

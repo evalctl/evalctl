@@ -131,6 +131,13 @@ quality of what was said, and the correctness of what was done.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs TruLens](/docs/comparisons/evalctl-vs-trulens/) — scoring what an
+  agent did to a workspace, next to scoring an application's generated text with
+  local feedback functions.
+- [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/) — scoring what an
+  agent did, next to scoring the text a model returned.
+- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
+  check beats asking another model, and when a judge still earns its place.
 
 ## Sources
 

@@ -98,6 +98,8 @@ take `--json` and isn't paginated.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs pytest](/docs/comparisons/evalctl-vs-pytest/) — why a passing test
+  suite doesn't tell you what the agent did to make it pass.
 
 ## Sources
 

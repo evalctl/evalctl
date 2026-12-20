@@ -139,6 +139,11 @@ whether today's change is good on your own code.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check pointed
+  at your own repo, next to a container-based harness for benchmark runs at scale.
+- [evalctl vs lm-evaluation-harness](/docs/comparisons/evalctl-vs-lm-eval-harness/)
+  — scoring what an agent did to a workspace, next to measuring a model's capability
+  on fixed academic benchmarks.
 
 ## Sources
 

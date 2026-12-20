@@ -142,6 +142,12 @@ in the platform's databases.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Arize Phoenix](/docs/comparisons/evalctl-vs-phoenix/) — a single local
+  command, next to an observability server that traces a run step by step and scores
+  its spans.
+- [evalctl vs LangSmith](/docs/comparisons/evalctl-vs-langsmith/) — a local check
+  that leaves a committable file, next to a hosted platform for datasets, team
+  history, and production traces.
 
 ## Sources
 

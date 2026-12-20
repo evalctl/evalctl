@@ -93,6 +93,12 @@ judge that is the *sole* reason a run passed is a gate an agent can move.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
+  agent did to a workspace, next to scoring the quality of an LLM or RAG
+  application's outputs.
+- [evalctl vs TruLens](/docs/comparisons/evalctl-vs-trulens/) — scoring what an
+  agent did to a workspace, next to scoring an application's generated text with
+  local feedback functions.
 
 ## Sources
 

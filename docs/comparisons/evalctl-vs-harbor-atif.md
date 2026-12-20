@@ -133,6 +133,9 @@ complementary jobs, not a race.
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
 - [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — the local check next
   to Harbor's container-based benchmark harness.
+- [evalctl and Letta Trajectory](/docs/comparisons/evalctl-vs-letta-trajectory/) —
+  running and scoring an agent, next to a token-efficient format that records a run
+  for another agent to read.
 
 ## Sources
 

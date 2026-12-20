@@ -137,6 +137,14 @@ different artifact than a Harbor trial in a sandboxed benchmark task.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs SWE-bench](/docs/comparisons/evalctl-vs-swe-bench/) — a reusable gate
+  on your own repo, next to a fixed public benchmark that scores agents on curated
+  GitHub issues with their own tests.
+- [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
+  agent drives, next to a full framework for running models and agents across
+  datasets.
+- [evalctl and Harbor ATIF](/docs/comparisons/evalctl-vs-harbor-atif/) — running and
+  scoring an agent, next to a JSON format that records an agent's run.
 
 ## Sources
 

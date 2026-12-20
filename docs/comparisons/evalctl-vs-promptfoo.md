@@ -121,6 +121,15 @@ shared worker fleets, and LLM-as-judge scoring. See the [changelog](/docs/change
 - Don't say evalctl does red teaming. It doesn't; that is promptfoo's ground.
 - Don't call evalctl a replacement for promptfoo. They test different units.
 
+## See also
+
+- [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
+  agent did to a workspace, next to scoring the quality of an LLM or RAG
+  application's outputs.
+- [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local
+  check on your repo, next to grading a model's answers against a dataset.
+
 ## Sources
 
 - promptfoo repository, version 0.123.1, main at commit `d536238`, dated

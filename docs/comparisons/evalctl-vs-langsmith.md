@@ -144,6 +144,15 @@ artifact than a LangSmith experiment stored in a workspace.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/) — a local check
+  pointed at your own repo, next to a hosted platform for dataset evaluations and
+  comparable experiments.
+- [evalctl vs Langfuse](/docs/comparisons/evalctl-vs-langfuse/) — a local check that
+  leaves a committable file, next to an open-source observability platform that
+  traces an application and evaluates it.
+- [evalctl vs W&B Weave](/docs/comparisons/evalctl-vs-weave/) — scoring what an
+  agent did to a workspace, next to logging dataset evaluations and traces to the
+  Weights & Biases platform.
 
 ## Sources
 
