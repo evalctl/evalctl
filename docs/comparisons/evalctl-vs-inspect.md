@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Inspect
-description: evalctl is a single CLI the agent drives to check one change. Inspect is a framework for evaluating models and agents across datasets.
+description: Inspect is a framework for evaluating models and agents across datasets. evalctl is a single CLI the agent drives to check one change.
 bucket: project
 order: 6
 draft: false

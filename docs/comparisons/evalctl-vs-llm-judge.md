@@ -1,6 +1,6 @@
 ---
 title: evalctl vs LLM-as-judge
-description: When a deterministic check beats asking another model, when a judge still earns its place, and why evalctl grades with fixed checks first.
+description: When a deterministic check is the better grader, when an LLM judge is the right tool, and why evalctl grades with fixed checks first.
 bucket: project
 order: 8
 draft: false

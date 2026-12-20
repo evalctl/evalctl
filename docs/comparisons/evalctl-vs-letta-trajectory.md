@@ -1,6 +1,6 @@
 ---
 title: evalctl and Letta Trajectory
-description: evalctl runs your agent and scores what it did to a workspace. Letta's Trajectory is a token-efficient format for recording an agent's run.
+description: Letta's Trajectory is a token-efficient format that records an agent's run. evalctl runs the agent and scores the workspace it left behind.
 bucket: project
 order: 20
 draft: false

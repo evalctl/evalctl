@@ -1,6 +1,6 @@
 ---
 title: evalctl vs LangSmith
-description: evalctl is a local CLI that scores what your agent did. LangSmith is a hosted platform for tracing, datasets and evaluations across a team.
+description: LangSmith is a hosted platform for tracing, datasets and team evaluations. evalctl scores an agent's changes locally and writes a file you commit.
 bucket: project
 order: 10
 draft: false

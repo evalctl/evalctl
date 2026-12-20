@@ -1,6 +1,6 @@
 ---
 title: evalctl and Harbor ATIF
-description: evalctl runs your agent and scores what it did to a workspace. Harbor's ATIF is a JSON format for recording an agent's steps. Different layers.
+description: Harbor's ATIF is a JSON format that records an agent's steps. evalctl runs the agent and scores what it did to a workspace, which is a different layer.
 bucket: project
 order: 19
 draft: false

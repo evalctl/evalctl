@@ -1,6 +1,6 @@
 ---
 title: evalctl vs lm-evaluation-harness
-description: evalctl scores what your agent did to a workspace. lm-evaluation-harness measures a language model on fixed academic benchmarks.
+description: lm-evaluation-harness measures a language model on fixed academic benchmarks. evalctl scores what your agent did to a workspace.
 bucket: project
 order: 18
 draft: false

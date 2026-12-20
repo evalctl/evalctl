@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Patronus
-description: evalctl is a local CLI that scores what your agent did. Patronus is a hosted platform whose SDK scores LLM outputs with managed evaluators.
+description: Patronus is a hosted platform whose SDK scores LLM outputs with managed evaluators. evalctl scores what an agent did, with no account or model key.
 bucket: project
 order: 12
 draft: false

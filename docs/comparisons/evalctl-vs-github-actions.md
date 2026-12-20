@@ -1,6 +1,6 @@
 ---
 title: evalctl vs GitHub Actions
-description: Why continuous integration alone can't grade an agent run, and how evalctl turns one into a pass/fail check with per-case detail.
+description: Continuous integration alone can't grade an agent run. evalctl turns the run into a pass/fail check with per-case detail.
 bucket: project
 order: 9
 draft: false

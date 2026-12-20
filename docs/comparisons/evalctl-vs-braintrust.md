@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Braintrust
-description: evalctl is a local CLI that scores what your agent did. Braintrust is a hosted platform for evals, datasets and team experiments. When to use each.
+description: Braintrust is a hosted platform for evals, datasets and team experiments. evalctl is a local CLI that checks what an agent changed, with no account.
 bucket: project
 order: 11
 draft: false

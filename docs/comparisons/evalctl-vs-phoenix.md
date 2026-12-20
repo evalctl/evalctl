@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Arize Phoenix
-description: evalctl is a local CLI that scores what your agent did. Arize Phoenix is an open-source platform that traces LLM apps and evaluates their spans.
+description: Arize Phoenix is an open-source server that traces LLM apps and scores their spans. evalctl is one local command that grades an agent's workspace.
 bucket: project
 order: 14
 draft: false

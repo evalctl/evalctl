@@ -82,7 +82,7 @@ not where it is different.
 - [evalctl vs pytest](/docs/comparisons/evalctl-vs-pytest/) — why a passing test
   suite doesn't tell you what the agent did to make it pass.
 - [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a
-  fixed check beats asking another model, and when a judge still earns its place.
+  fixed check beats asking another model, and when an LLM judge is the right tool.
 - [evalctl vs GitHub Actions](/docs/comparisons/evalctl-vs-github-actions/) — how
   to turn an agent run into a pass/fail check with per-case detail in CI.
 - [evalctl vs LangSmith](/docs/comparisons/evalctl-vs-langsmith/) — a local check

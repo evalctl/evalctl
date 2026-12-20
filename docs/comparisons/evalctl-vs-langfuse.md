@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Langfuse
-description: evalctl is a local CLI that scores what your agent did. Langfuse is an open-source platform that traces LLM apps and evaluates them for a team.
+description: Langfuse is an open-source platform that traces LLM apps and evaluates them for a team. evalctl checks one agent run locally, with no server.
 bucket: project
 order: 13
 draft: false

@@ -1,6 +1,6 @@
 ---
 title: evalctl vs W&B Weave
-description: evalctl is a local CLI that scores what your agent did. W&B Weave logs LLM traces and evaluations to the Weights & Biases platform for a team.
+description: W&B Weave logs LLM traces and evaluations to the Weights & Biases platform. evalctl needs no account and scores what your agent changed, locally.
 bucket: project
 order: 15
 draft: false

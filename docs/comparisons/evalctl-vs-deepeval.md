@@ -1,6 +1,6 @@
 ---
 title: evalctl vs DeepEval
-description: When to use evalctl to check what your agent did to a workspace, and when to use DeepEval to score the quality of an LLM or RAG application's outputs.
+description: DeepEval scores the quality of LLM and RAG outputs, mostly with an LLM judge. evalctl grades what an agent did to a workspace with fixed checks.
 bucket: project
 order: 4
 draft: false
@@ -137,7 +137,7 @@ quality of what was said, and the correctness of what was done.
 - [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/) — scoring what an
   agent did, next to scoring the text a model returned.
 - [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
-  check beats asking another model, and when a judge still earns its place.
+  check beats asking another model, and when an LLM judge is the right tool.
 
 ## Sources
 

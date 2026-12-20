@@ -1,6 +1,6 @@
 ---
 title: evalctl vs SWE-bench
-description: evalctl scores what your agent did to your own repo. SWE-bench is a fixed public benchmark of curated GitHub issues. When to use each.
+description: SWE-bench is a fixed public benchmark of curated GitHub issues. evalctl is a reusable check that scores what your agent did to your own repo.
 bucket: project
 order: 17
 draft: false

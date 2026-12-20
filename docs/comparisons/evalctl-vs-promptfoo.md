@@ -1,6 +1,6 @@
 ---
 title: evalctl vs promptfoo
-description: When to use evalctl to check what your agent did to a workspace, and when to use promptfoo to test the text a model returns.
+description: promptfoo tests the text a model returns across prompts and providers, and does red teaming. evalctl checks what an agent did to a workspace.
 bucket: project
 order: 2
 ---

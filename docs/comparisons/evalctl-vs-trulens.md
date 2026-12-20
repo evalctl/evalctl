@@ -1,6 +1,6 @@
 ---
 title: evalctl vs TruLens
-description: evalctl is a local CLI that scores what your agent did. TruLens is an open-source library that scores LLM app outputs with feedback functions.
+description: TruLens is an open-source library that scores LLM app outputs with feedback functions. evalctl scores the files, diffs and commands an agent produced.
 bucket: project
 order: 16
 draft: false
@@ -138,7 +138,7 @@ the other checks the output. They answer different questions about the same syst
   agent did to a workspace, next to scoring the quality of an LLM or RAG
   application's outputs.
 - [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
-  check beats asking another model, and when a judge still earns its place.
+  check beats asking another model, and when an LLM judge is the right tool.
 
 ## Sources
 

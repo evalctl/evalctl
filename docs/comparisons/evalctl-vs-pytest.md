@@ -1,6 +1,6 @@
 ---
 title: evalctl vs pytest
-description: Why a passing test suite doesn't tell you whether your agent did the right thing, and where evalctl fits around the tests you already have.
+description: A passing test suite doesn't show whether your agent did the right thing. evalctl adds checks around the tests you already have.
 bucket: project
 order: 7
 draft: false
@@ -87,7 +87,7 @@ directory another machine can re-score offline.
 - [evalctl vs GitHub Actions](/docs/comparisons/evalctl-vs-github-actions/) — how to
   turn an agent run into a pass/fail check with per-case detail in CI.
 - [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
-  check beats asking another model, and when a judge still earns its place.
+  check beats asking another model, and when an LLM judge is the right tool.
 
 ## Sources
 

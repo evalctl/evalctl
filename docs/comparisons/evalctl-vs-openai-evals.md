@@ -1,6 +1,6 @@
 ---
 title: evalctl vs OpenAI Evals
-description: When to use evalctl to check what your agent did to a workspace, and when to use OpenAI Evals to grade a model's answers against a dataset.
+description: OpenAI Evals grades a model's answers against a dataset. evalctl checks the files and commands an agent produced in your own repo.
 bucket: project
 order: 5
 draft: false

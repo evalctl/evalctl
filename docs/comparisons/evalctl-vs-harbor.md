@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Harbor
-description: evalctl is a local CLI that scores what your agent did. Harbor is a container-based harness for agent benchmarks at scale. When to use each.
+description: Harbor runs agent benchmarks at scale in containers. evalctl is a local CLI that checks what your agent did to your own repo, with no Docker.
 bucket: project
 order: 3
 draft: false

@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Guardrails AI, NeMo Guardrails
-description: evalctl runs your agent and scores what it did to a workspace. Guardrails AI and NeMo Guardrails check LLM inputs and outputs live, in the request path.
+description: Guardrails AI and NeMo Guardrails check LLM inputs and outputs live, in the request path. evalctl scores an agent's finished work after the run.
 bucket: project
 order: 21
 draft: false
@@ -137,7 +137,7 @@ removes the need for the other.
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
 - [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
-  check beats asking another model, and when a judge still earns its place.
+  check beats asking another model, and when an LLM judge is the right tool.
 
 ## Sources
 
