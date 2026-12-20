@@ -72,6 +72,9 @@ not where it is different.
 - [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
   agent did to a workspace, next to scoring the quality of an LLM or RAG
   application's outputs.
+- [evalctl vs evaluatorq (Orq.ai)](/docs/comparisons/evalctl-vs-evaluatorq/) — scoring
+  what a coding agent changed in a workspace, next to a Python library that scores
+  agent replies, red-teams agents and simulates users.
 - [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local
   check on your repo, next to grading a model's answers against a dataset.
 - [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the

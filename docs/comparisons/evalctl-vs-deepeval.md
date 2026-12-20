@@ -131,6 +131,9 @@ quality of what was said, and the correctness of what was done.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs evaluatorq (Orq.ai)](/docs/comparisons/evalctl-vs-evaluatorq/) — scoring
+  what a coding agent changed in a workspace, next to a Python library that scores
+  agent replies, red-teams agents and simulates users.
 - [evalctl vs TruLens](/docs/comparisons/evalctl-vs-trulens/) — scoring what an
   agent did to a workspace, next to scoring an application's generated text with
   local feedback functions.

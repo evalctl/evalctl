@@ -124,6 +124,9 @@ shared worker fleets, and LLM-as-judge scoring. See the [changelog](/docs/change
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs evaluatorq (Orq.ai)](/docs/comparisons/evalctl-vs-evaluatorq/) — scoring
+  what a coding agent changed in a workspace, next to a Python library that scores
+  agent replies, red-teams agents and simulates users.
 - [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
   agent did to a workspace, next to scoring the quality of an LLM or RAG
   application's outputs.
