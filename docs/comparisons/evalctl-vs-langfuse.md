@@ -142,6 +142,9 @@ in the platform's databases.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Judgment Labs (judgeval)](/docs/comparisons/evalctl-vs-judgment/) — checking
+  the files an agent changed before merge, next to an SDK that traces agents and has
+  Judgment's servers judge the traces in production and in test suites.
 - [evalctl vs Arize Phoenix](/docs/comparisons/evalctl-vs-phoenix/) — a single local
   command, next to an observability server that traces a run step by step and scores
   its spans.

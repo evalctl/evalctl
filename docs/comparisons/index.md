@@ -102,6 +102,9 @@ not where it is different.
 - [evalctl vs Patronus](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
   agent did to a workspace, next to a hosted platform whose SDK scores LLM output
   quality with managed and custom evaluators.
+- [evalctl vs Judgment Labs (judgeval)](/docs/comparisons/evalctl-vs-judgment/) — checking
+  the files an agent changed before merge, next to an SDK that traces agents and has
+  Judgment's servers judge the traces in production and in test suites.
 - [evalctl vs Langfuse](/docs/comparisons/evalctl-vs-langfuse/) — a local check
   that leaves a committable file, next to an open-source observability platform
   that traces an application and evaluates it.

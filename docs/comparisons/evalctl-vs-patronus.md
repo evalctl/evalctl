@@ -156,6 +156,9 @@ artifact than a Patronus experiment stored in the platform.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [evalctl vs Judgment Labs (judgeval)](/docs/comparisons/evalctl-vs-judgment/) — checking
+  the files an agent changed before merge, next to an SDK that traces agents and has
+  Judgment's servers judge the traces in production and in test suites.
 - [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/) — a local check
   pointed at your own repo, next to a hosted platform for dataset evaluations and
   comparable experiments.
