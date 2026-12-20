@@ -147,6 +147,7 @@ artifact than a Braintrust experiment stored in the cloud.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
+- [Braintrust alternatives](/docs/comparisons/braintrust-alternatives/): other tools, sorted by the job you need done.
 
 ## Sources
 

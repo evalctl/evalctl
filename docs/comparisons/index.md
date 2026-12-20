@@ -91,6 +91,8 @@ not where it is different.
 - [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/) — a local
   check pointed at your own repo, next to a hosted platform for dataset
   evaluations and comparable experiments.
+- [Braintrust alternatives](/docs/comparisons/braintrust-alternatives/): hosted,
+  self-hosted and local alternatives to Braintrust, sorted by the job you need done.
 - [evalctl vs Patronus](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
   agent did to a workspace, next to a hosted platform whose SDK scores LLM output
   quality with managed and custom evaluators.
