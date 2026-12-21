@@ -57,8 +57,9 @@ evalctl won't provide it for you.
 
 evalctl has no gateway, dashboard, or SaaS account and no runtime dependencies
 beyond the Python standard library. It does not phone home. The optional
-[spoolctl queue](/docs/spoolctl-queue/) is local, and the deferred
-[inferctl](https://inferctl.dev) integration is not wired in.
+[spoolctl queue](/docs/spoolctl-queue/) is local. The optional
+[inferctl](https://inferctl.dev) preflight capture runs the `inferctl` binary
+on your `PATH`, and only for a run you start with `--inferctl-task`.
 
 ## Reporting
 
