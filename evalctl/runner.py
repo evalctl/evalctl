@@ -6,6 +6,8 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +31,11 @@ from .run_state import (
 from .scoring import case_manifest_entry, score_case
 from .spoolctl import spoolctl_binary, spoolctl_json
 from .static_contract import EvalctlError
+
+
+# A canceled runner dies within one spoolctl heartbeat (5 s) plus its kill grace
+# (5 s). The rest is margin for a loaded machine.
+SPOOLCTL_STOP_TIMEOUT_SECONDS = 30
 
 
 def allowlisted_env(runner: dict[str, Any]) -> dict[str, str]:
@@ -389,6 +396,61 @@ def runner_result_from_spoolctl_attempt(attempt: dict[str, Any], max_bytes: int)
     }
 
 
+def spoolctl_worker_is_alive(pid: int, db_path: Path) -> bool:
+    """Whether `pid` is still a spoolctl worker on this queue, not a recycled pid."""
+    try:
+        result = subprocess.run(["ps", "-ww", "-p", str(pid), "-o", "command="], text=True, errors="replace",
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        # Without ps the pid alone must answer. A wrong "alive" only delays the
+        # resume; a wrong "dead" lets two runners write to one case directory.
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            pass
+        return True
+    return str(db_path) in result.stdout
+
+
+def stop_interrupted_spoolctl_jobs(run_dir: Path, run_id: str) -> None:
+    """End what an interrupted queued run left behind, before its cases restart.
+
+    The worker outlives a killed evalctl. Until it stops, its runner writes to
+    the case directories that resume deletes and recreates, and `spoolctl add`
+    returns its job instead of a new one because both use the same key. A job
+    whose worker also died stays `running`, and spoolctl would later report it
+    as a crash instead of running the case again.
+    """
+    db_path = run_dir / ".spoolctl.db"
+    if not db_path.exists():
+        return
+    deadline = time.monotonic() + SPOOLCTL_STOP_TIMEOUT_SECONDS
+    worker_pids: set[int] = set()
+    while True:
+        active = spoolctl_json(["list", "--db", str(db_path), "--json", "--queue", "evalctl",
+                                "--state", "queued,running", "--limit", "0"], timeout=10).get("jobs", [])
+        # Queued jobs first, so that the worker finds nothing new to claim.
+        for job in sorted(active, key=lambda j: j["state"] != "queued"):
+            job_id = str(job["id"])
+            try:
+                spoolctl_json(["cancel", "--db", str(db_path), "--json", "--running", "--yes", job_id], timeout=10)
+            except EvalctlError:
+                # The job can finish before the cancel. The next list tells.
+                pass
+            detail = spoolctl_json(["show", "--db", str(db_path), "--json", job_id], timeout=10)
+            worker_pids.update(a["worker_pid"] for a in detail.get("attempts", []) if a.get("worker_pid"))
+        worker_pids = {pid for pid in worker_pids if spoolctl_worker_is_alive(pid, db_path)}
+        if not active and not worker_pids:
+            return
+        if time.monotonic() >= deadline:
+            raise EvalctlError("E_RUN_BUSY", f"the spoolctl worker of interrupted run {run_id} is still running",
+                               f"wait for its runner to exit, then retry: evalctl run --resume {run_id} --json", 4)
+        if not active:
+            time.sleep(0.2)
+
+
 def execute_spoolctl_pending_cases(suite_dir: Path, suite: dict[str, Any], all_cases: list[dict[str, Any]], pending_cases: list[dict[str, Any]],
                                    completed_entries: dict[str, dict[str, Any]], run_dir: Path, run_id: str,
                                    jobs: int, timeout_override: int | None, slots: int,
@@ -408,14 +470,24 @@ def execute_spoolctl_pending_cases(suite_dir: Path, suite: dict[str, Any], all_c
     # Jobs inherit the worker's environment, so the worker gets only what a
     # synchronous runner would. Allowlisted values must not go through
     # `spoolctl add --env`: spoolctl stores those in its database in plain text.
+    #
+    # Files, not pipes: a pipe breaks if evalctl is killed, and spoolctl prints
+    # before it kills a canceled job's runner, so the runner would survive.
+    worker_stdout = tempfile.TemporaryFile("w+", errors="replace")
+    worker_stderr = tempfile.TemporaryFile("w+", errors="replace")
     worker = subprocess.Popen([spoolctl_binary(), "work", "--db", str(db_path), "--queue", "evalctl", "--slots", str(slots), "--drain"],
-                              env=allowlisted_env(suite["runner"]), text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                              env=allowlisted_env(suite["runner"]), stdout=worker_stdout, stderr=worker_stderr)
     wait_data = spoolctl_json(["wait", "--db", str(db_path), "--json", *job_ids], allow_exit_codes={0, 6})
-    worker_stdout, worker_stderr = worker.communicate(timeout=60)
+    worker.wait(timeout=60)
+    worker_output = ""
+    for stream in (worker_stdout, worker_stderr):
+        with stream:
+            stream.seek(0)
+            worker_output = stream.read() or worker_output
     if worker.returncode == 4:
         raise EvalctlError("E_JOB_TRANSIENT", "spoolctl worker reported a transient failure", "retry the queued run or resume it later", 4)
     if worker.returncode not in {0, None}:
-        raise EvalctlError("E_SPOOLCTL_INCOMPATIBLE", f"spoolctl worker failed: {worker_stderr or worker_stdout}", "inspect spoolctl worker output", 3)
+        raise EvalctlError("E_SPOOLCTL_INCOMPATIBLE", f"spoolctl worker failed: {worker_output}", "inspect spoolctl worker output", 3)
     entries_by_id = dict(completed_entries)
     for case in sorted(pending_cases, key=lambda c: c["id"]):
         prepared = prepared_by_case[case["id"]]

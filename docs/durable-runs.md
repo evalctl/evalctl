@@ -36,6 +36,11 @@ Resume reuses the original suite snapshot and run parameters from `run.json`,
 skips terminal cases, deletes partial unfinished case directories, executes only
 the remainder, and finalizes the **original** run id.
 
+A killed [queued run](/docs/spoolctl-queue/) can leave its spoolctl worker
+running. Resume first cancels the jobs of that worker and waits for it to exit,
+usually less than 10 seconds. If the worker is still running after 30 seconds,
+resume returns `E_RUN_BUSY`. Retry later.
+
 ## Reservations
 
 Concurrency safety is a liveness file, not a lock server. Each run holds a

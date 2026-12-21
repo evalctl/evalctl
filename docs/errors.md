@@ -111,9 +111,10 @@ run continues with a degradation warning.
   code. Inspect the suite, then pass `--acknowledge-unsandboxed-runner` or set
   `EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER=1`. The acknowledgment must come from
   the invoker; a suite-file field cannot satisfy it.
-- **`E_RUN_BUSY`** — the run id is in use. The message gives one of two causes. If
+- **`E_RUN_BUSY`** — the run id is in use. The message gives the cause. If
   the reservation is live, wait: `run --resume` is refused too. If the run is
-  incomplete and its reservation has expired, use `run --resume <run-id>`. See
+  incomplete and its reservation has expired, use `run --resume <run-id>`. If the
+  spoolctl worker of an interrupted run is still running, wait and resume again. See
   [Durable runs](/docs/durable-runs/).
 - **`E_RUN_IN_FLIGHT`** — `report` was asked for a run that exists but has not
   finalized, so there is no deterministic report yet. Retryable once the run

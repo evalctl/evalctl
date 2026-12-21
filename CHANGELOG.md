@@ -6,6 +6,10 @@
   runner, on new and resumed runs. Before, a queued runner received the invoker's
   whole shell environment, including API keys. If a queued runner needs a
   variable, add its name to `env_allowlist`.
+- Fixed `run --resume` for a queued run that was killed while a case was running.
+  Resume reused the job of the interrupted run, so the case could be scored
+  `fail` or `error` without a complete run. Resume now cancels the old jobs,
+  waits for the old worker to exit, and runs the case again.
 
 ## 1.1.1 - 2026-12-21
 

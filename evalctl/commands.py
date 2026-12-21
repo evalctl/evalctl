@@ -75,6 +75,7 @@ from .run_state import (
 from .runner import (
     execute_pending_cases,
     execute_spoolctl_pending_cases,
+    stop_interrupted_spoolctl_jobs,
 )
 from .suite import (
     case_add_bulk_data,
@@ -984,6 +985,13 @@ def command_run_resume(argv: list[str], run_id: str, json_mode: bool, started: f
     inferctl_context = metadata.get("provenance", {}).get("inferctl") if isinstance(metadata.get("provenance"), dict) else None
     if queued:
         probe_spoolctl()
+        try:
+            with ReservationHeartbeat(run_dir, run_id, reservation_ttl):
+                stop_interrupted_spoolctl_jobs(run_dir, run_id)
+        except EvalctlError:
+            # Nothing has started, so do not make the retry wait for the TTL.
+            clear_reservation(run_dir)
+            raise
     with ReservationHeartbeat(run_dir, run_id, reservation_ttl):
         if pending_cases:
             if queued:

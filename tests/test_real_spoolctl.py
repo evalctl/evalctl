@@ -18,15 +18,18 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from evalctl import runner
 from evalctl.integration_contracts import MINIMUM_SPOOLCTL_CONTRACT, MINIMUM_SPOOLCTL_VERSION
+from evalctl.static_contract import EvalctlError
 from evalctl.spoolctl import parse_spoolctl_contract, spoolctl_version_supported
 from tests.fakes import REAL_SPOOLCTL_ATTEMPT_KEYS, REAL_SPOOLCTL_SHOW_KEYS, REAL_SPOOLCTL_TERMINAL_JOB_STATES
 from tests.queue_env import assert_queued_env_is_limited
@@ -360,6 +363,36 @@ class RealSpoolctlQueueTests(unittest.TestCase):
             assert_queued_env_is_limited(self, cwd)
 
     def test_interrupted_queued_run_resumes_and_keeps_the_report_hash(self) -> None:
+        # The worker outlives evalctl and still runs the case when resume starts.
+        self.check_interrupted_resume(kill_worker=False)
+
+    def test_queued_run_resumes_after_the_worker_dies_too(self) -> None:
+        # As after a reboot: the queue still says `running`, but nothing runs.
+        self.check_interrupted_resume(kill_worker=True)
+
+    def test_resume_stops_waiting_for_a_worker_that_does_not_exit(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            run_dir = Path(td)
+            db = str(run_dir / ".spoolctl.db")
+            subprocess.run(["spoolctl", "add", "--db", db, "--queue", "evalctl", "--", "sleep", "3"],
+                           check=True, stdout=subprocess.DEVNULL)
+            worker = subprocess.Popen(["spoolctl", "work", "--db", db, "--queue", "evalctl", "--drain"],
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                deadline = time.time() + 30
+                while time.time() < deadline and not list(run_dir.glob("output/*/*/stdout")):
+                    time.sleep(0.05)
+                with mock.patch.object(runner, "SPOOLCTL_STOP_TIMEOUT_SECONDS", 0):
+                    with self.assertRaises(EvalctlError) as caught:
+                        runner.stop_interrupted_spoolctl_jobs(run_dir, "stuck")
+                self.assertEqual((caught.exception.error["code"], caught.exception.exit_code), ("E_RUN_BUSY", 4))
+                # With the normal limit, a retry waits for the same worker.
+                runner.stop_interrupted_spoolctl_jobs(run_dir, "stuck")
+            finally:
+                worker.kill()
+                worker.wait()
+
+    def check_interrupted_resume(self, *, kill_worker: bool) -> None:
         # A queued run killed mid-flight must be resumable into the same run id
         # with a report identical to an uninterrupted queued run, or crash
         # recovery silently produces a different result than the original.
@@ -372,6 +405,7 @@ class RealSpoolctlQueueTests(unittest.TestCase):
                 "from pathlib import Path\n"
                 "case = json.loads(Path(os.environ['EVALCTL_CASE_FILE']).read_text())\n"
                 "if case['id'] == os.environ.get('SLEEP_CASE'):\n"
+                "    Path(os.environ['EVALCTL_OUTPUT_FILE']).with_name('pids').write_text(f'{os.getppid()} {os.getpid()}\\n')\n"
                 "    time.sleep(30)\n"
                 "text = 'bounds check\\n' if case['id'] == 'cr-fail' else 'null dereference src/app.py:7\\n'\n"
                 "Path(os.environ['EVALCTL_OUTPUT_FILE']).write_text(text)\n"
@@ -401,11 +435,16 @@ class RealSpoolctlQueueTests(unittest.TestCase):
                 cwd=cwd, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             run_dir = cwd / "evals" / "runs" / "real-resume"
             deadline = time.time() + 60
-            while time.time() < deadline and not (run_dir / ".spoolctl.db").exists():
+            pids_path = run_dir / "cases" / "cr-pass" / "pids"
+            while time.time() < deadline and not (pids_path.exists() and pids_path.read_text().endswith("\n")):
                 time.sleep(0.1)
-            self.assertTrue((run_dir / ".spoolctl.db").exists(), "queued run never created its queue database")
+            self.assertTrue(pids_path.exists(), "the queued runner never started")
+            worker_pid, runner_pid = map(int, pids_path.read_text().split())
             proc.kill()
             proc.communicate(timeout=60)
+            if kill_worker:
+                os.kill(worker_pid, signal.SIGKILL)
+                os.kill(runner_pid, signal.SIGKILL)
 
             # Without this the test could pass on a run that had already
             # finished, proving nothing about resume.
@@ -422,6 +461,10 @@ class RealSpoolctlQueueTests(unittest.TestCase):
             resumed = self.envelope(["run", "--resume", "real-resume", "--queue", "spoolctl", "--json"], cwd)
             self.assertEqual(resumed["data"]["run_id"], "real-resume")
             self.assertEqual(resumed["data"]["report_hash"], reference["data"]["report_hash"])
+            # The interrupted runner must be gone, or it could still write to the
+            # case directory after the resumed run is scored.
+            with self.assertRaises(ProcessLookupError):
+                os.kill(runner_pid, 0)
 
 
 if __name__ == "__main__":
