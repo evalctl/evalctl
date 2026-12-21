@@ -103,7 +103,7 @@ class RealSpoolctlQueueTests(unittest.TestCase):
         env.setdefault("EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER", "1")
         if extra_env:
             env.update(extra_env)
-        result = subprocess.run(CMD + args, cwd=cwd, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        result = subprocess.run(CMD + args, cwd=cwd, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
         self.assertEqual(result.returncode, expect, msg=f"stdout={result.stdout}\nstderr={result.stderr}")
         return result
 
@@ -369,6 +369,36 @@ class RealSpoolctlQueueTests(unittest.TestCase):
     def test_queued_run_resumes_after_the_worker_dies_too(self) -> None:
         # As after a reboot: the queue still says `running`, but nothing runs.
         self.check_interrupted_resume(kill_worker=True)
+
+    def test_worker_that_cannot_start_fails_the_run(self) -> None:
+        self.check_lost_worker("echo cannot start >&2; exit 1", 3, "E_SPOOLCTL_INCOMPATIBLE", "cannot start")
+
+    def test_killed_worker_fails_the_run(self) -> None:
+        self.check_lost_worker("kill -9 $$", 4, "E_JOB_TRANSIENT", "killed by signal 9")
+
+    def test_worker_stopped_before_its_queue_settles_fails_the_run(self) -> None:
+        # Real spoolctl exits 0 on SIGTERM and leaves the other jobs queued.
+        self.check_lost_worker(f'"{SPOOLCTL_BINARY}" "$@" & sleep 1; kill -TERM $!; wait $!; exit $?', 4, "E_JOB_TRANSIENT", "")
+
+    def check_lost_worker(self, work: str, expect: int, code: str, message: str) -> None:
+        # Each of these once made evalctl wait forever for jobs that no worker
+        # would run. The failed run must also resume without a wait for the TTL.
+        with tempfile.TemporaryDirectory() as td:
+            cwd = Path(td)
+            self.envelope(["init", "--json"], cwd)
+            for path in self.suite_path(cwd).glob("fixtures/*/runner.py"):
+                path.write_text("import time; time.sleep(2)\n" + path.read_text())
+            reference = self.envelope(["run", "code-review", "--run-id", "reference", "--json"], cwd)
+            wrapper = cwd / "bin" / "spoolctl"
+            wrapper.parent.mkdir()
+            wrapper.write_text(f'#!/bin/sh\nif [ "$1" = work ]; then {work}; fi\nexec "{SPOOLCTL_BINARY}" "$@"\n')
+            wrapper.chmod(0o755)
+            failed = self.envelope(["run", "code-review", "--run-id", "lost", "--queue", "spoolctl", "--json"], cwd, expect,
+                                   extra_env={"PATH": str(wrapper.parent) + os.pathsep + os.environ["PATH"]})
+            self.assertEqual(failed["errors"][0]["code"], code)
+            self.assertIn(message, failed["errors"][0]["message"])
+            resumed = self.envelope(["run", "--resume", "lost", "--json"], cwd)
+            self.assertEqual(resumed["data"]["report_hash"], reference["data"]["report_hash"])
 
     def test_resume_stops_waiting_for_a_worker_that_does_not_exit(self) -> None:
         with tempfile.TemporaryDirectory() as td:

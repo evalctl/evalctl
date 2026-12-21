@@ -110,6 +110,10 @@ class ReservationHeartbeat:
         self.stop.set()
         if self.thread:
             self.thread.join(timeout=1)
+        if isinstance(exc, EvalctlError):
+            # The run ended with a reported error, so a resume need not wait
+            # for the TTL.
+            clear_reservation(self.run_dir)
 
     def _run(self, interval: float) -> None:
         while not self.stop.wait(interval):

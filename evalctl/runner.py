@@ -477,8 +477,9 @@ def execute_spoolctl_pending_cases(suite_dir: Path, suite: dict[str, Any], all_c
     worker_stderr = tempfile.TemporaryFile("w+", errors="replace")
     worker = subprocess.Popen([spoolctl_binary(), "work", "--db", str(db_path), "--queue", "evalctl", "--slots", str(slots), "--drain"],
                               env=allowlisted_env(suite["runner"]), stdout=worker_stdout, stderr=worker_stderr)
-    wait_data = spoolctl_json(["wait", "--db", str(db_path), "--json", *job_ids], allow_exit_codes={0, 6})
-    worker.wait(timeout=60)
+    # Wait for the worker, not for the jobs. The worker exits when its queue is
+    # settled, and the jobs never settle if it fails to start or is killed.
+    worker.wait()
     worker_output = ""
     for stream in (worker_stdout, worker_stderr):
         with stream:
@@ -486,8 +487,14 @@ def execute_spoolctl_pending_cases(suite_dir: Path, suite: dict[str, Any], all_c
             worker_output = stream.read() or worker_output
     if worker.returncode == 4:
         raise EvalctlError("E_JOB_TRANSIENT", "spoolctl worker reported a transient failure", "retry the queued run or resume it later", 4)
-    if worker.returncode not in {0, None}:
-        raise EvalctlError("E_SPOOLCTL_INCOMPATIBLE", f"spoolctl worker failed: {worker_output}", "inspect spoolctl worker output", 3)
+    if worker.returncode < 0:
+        raise EvalctlError("E_JOB_TRANSIENT", f"spoolctl worker was killed by signal {-worker.returncode}",
+                           f"resume the run: evalctl run --resume {run_id} --json", 4)
+    if worker.returncode != 0:
+        raise EvalctlError("E_SPOOLCTL_INCOMPATIBLE", f"spoolctl worker failed: {worker_output.strip()}", "inspect spoolctl worker output", 3)
+    # A worker stopped by SIGTERM exits 0 with jobs left. Then this times out,
+    # which spoolctl_json reports as E_JOB_TRANSIENT.
+    spoolctl_json(["wait", "--db", str(db_path), "--timeout", "1", "--json", *job_ids], allow_exit_codes={0, 6})
     entries_by_id = dict(completed_entries)
     for case in sorted(pending_cases, key=lambda c: c["id"]):
         prepared = prepared_by_case[case["id"]]

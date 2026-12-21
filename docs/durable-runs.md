@@ -53,8 +53,9 @@ Concurrency safety is a liveness file, not a lock server. Each run holds a
 
 No daemon or lock server is required.
 
-evalctl does not check whether the process is still alive. After a killed run,
-`run --resume` returns `E_RUN_BUSY` until the reservation expires. The default
+evalctl does not check whether the process is still alive. A run that
+ends with an error releases its reservation, so you can resume it at once. After a
+killed run, `run --resume` returns `E_RUN_BUSY` until the reservation expires. The default
 TTL is 3600 seconds, so the wait can be up to one hour. To shorten it, start the
 run with a lower TTL:
 

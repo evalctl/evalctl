@@ -65,6 +65,12 @@ The queue DB is **per-run**, at `.spoolctl.db`. In this release, evalctl starts 
 single ephemeral `spoolctl work --drain` worker per queued run, with at-most-once
 execution by default.
 
+If the worker fails to start or stops before all jobs finish, the run returns an
+error: `E_SPOOLCTL_INCOMPATIBLE` with the worker's output, or `E_JOB_TRANSIENT`
+if the worker was killed or stopped. Correct the cause, then use
+`evalctl run --resume <run-id>`. The finished jobs of that run execute again,
+because evalctl scores cases only after the worker exits.
+
 Because the DB is per-run, an externally managed cross-machine worker fleet would
 require a shared filesystem — general hosted-worker fleets are **not** part of
 this release. The `.spoolctl.db` is a durability sidecar: it is operational state

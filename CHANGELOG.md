@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fixed a queued run that never ended when its spoolctl worker failed to start,
+  was killed, or was stopped. The run now returns an error, and
+  `run --resume` continues it.
+- A run that ends with an error releases its reservation. Before, `run --resume`
+  returned `E_RUN_BUSY` until the reservation expired.
+
 ## 1.1.2 - 2026-12-21
 
 Patch release for queued runs. `contract_version` remains `1.1`.
