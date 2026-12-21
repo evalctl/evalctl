@@ -62,7 +62,7 @@ the run continues and records a degradation warning.
 | `doctor [--component NAME]` | Diagnose runtime, run state, and optional integrations (`--fast` skips slow probes) |
 | `jobs list\|get\|prune` | Inspect and prune local run/reservation/queue state (`--yes`, `--force`) |
 | `status <run-id>` | Diagnose run state and get the recommended next command |
-| `report <run-id>` | Generate a report (`--format markdown\|json`) |
+| `report <run-id>` | Generate a report (`--format markdown\|json\|junit`) |
 
 Any command that resolves a run accepts `--run-dir PATH` in place of a run id,
 which is what makes a copied run directory reportable anywhere. See

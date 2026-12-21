@@ -53,8 +53,9 @@ two integer parts, not a float — `"1.10"` is newer than `"1.2"`.
    orphaned local state. Reservations are TTL files with a background heartbeat —
    no daemon or lock server.
 6. `status` for run state and the recommended next command.
-7. `report --format json` for a deterministic envelope, or `--format markdown`
-   for a human report.
+7. `report --format json` for a deterministic envelope, `--format markdown` for
+   a human report, or `--format junit` for a CI test report. `junit` prints raw
+   XML, so it rejects `--json`.
 8. Copy the run directory anywhere and `report --run-dir <path> --format json`;
    evalctl recomputes scores from artifacts and needs no durability sidecars.
 9. After fixing a failed runner or fixture, `evalctl replay --failed <run-id>
