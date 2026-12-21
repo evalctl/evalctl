@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed the `suite add` example in the robot guide and in the `E_CASE_INVALID`
+  hint. Its double quotes let the shell expand `$EVALCTL_WORKSPACE` before
+  evalctl stored the runner. The examples now use single quotes.
+
 ## 1.1.0 - 2026-09-04
 
 Additive JUnit export release. `contract_version` is now `1.1`.

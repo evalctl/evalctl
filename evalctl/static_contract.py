@@ -706,7 +706,7 @@ Artifact replay: `evalctl report --run-dir <copied-run-dir> --format json`
 
 1. Scaffold `evals/suites/code-review/` with `evalctl init`.
 2. Or author a new suite without hand-editing JSON:
-   `evalctl suite add demo --runner-argv "python3 $EVALCTL_WORKSPACE/r.py" --json`;
+   `evalctl suite add demo --runner-argv 'python3 $EVALCTL_WORKSPACE/r.py' --json`;
    create fixtures; `evalctl case add demo --task "..." --workspace fixtures/x --json`;
    `evalctl scorer add demo --name exact --required --json`.
 3. Run `evalctl validate <suite> --json` before executing local code.

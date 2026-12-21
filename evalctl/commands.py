@@ -552,7 +552,7 @@ def runner_from_authoring_flags(argv: list[str], *, prefix: str = "--runner", pa
         except ValueError:
             decoded = None
         if isinstance(decoded, list):
-            raise EvalctlError("E_CASE_INVALID", f"{prefix}-argv takes a shell-style argv string, not a JSON array", f'pass argv as a shell string, e.g. {prefix}-argv "python3 $EVALCTL_WORKSPACE/r.py"', 1)
+            raise EvalctlError("E_CASE_INVALID", f"{prefix}-argv takes a shell-style argv string, not a JSON array", f"pass argv as a shell string, e.g. {prefix}-argv 'python3 $EVALCTL_WORKSPACE/r.py'", 1)
     runner = {
         "argv": shlex.split(argv_value) if argv_value else None,
         "shell": shell,

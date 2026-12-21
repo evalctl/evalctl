@@ -24,10 +24,15 @@ conflict unless you pass `--force`.
 You can build a suite without hand-editing `suite.json` or `cases.jsonl`:
 
 ```bash
-evalctl suite add demo --runner-argv "python3 $EVALCTL_WORKSPACE/r.py" --json
+evalctl suite add demo --runner-argv 'python3 $EVALCTL_WORKSPACE/r.py' --json
+mkdir -p evals/suites/demo/fixtures/x
+echo 'print("ok", end="")' > evals/suites/demo/fixtures/x/r.py
 evalctl case add demo --task "do X" --workspace fixtures/x --expect-json '{"exact":"ok"}' --json
 evalctl scorer add demo --name exact --required --json
 ```
+
+Keep the single quotes around the runner argument. With double quotes your shell
+expands `$EVALCTL_WORKSPACE` before evalctl can store it.
 
 Authoring verbs are idempotent: re-adding the same canonical object returns
 `created:false`; reusing a key with different content returns `E_RUN_CONFLICT`.
@@ -70,7 +75,9 @@ Use `--format markdown` for a human-readable report instead.
 ```bash
 export EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER=1  # or pass --acknowledge-unsandboxed-runner per run
 evalctl init --json
-evalctl suite add demo --runner-argv "python3 $EVALCTL_WORKSPACE/r.py" --json
+evalctl suite add demo --runner-argv 'python3 $EVALCTL_WORKSPACE/r.py' --json
+mkdir -p evals/suites/demo/fixtures/x
+echo 'print("ok", end="")' > evals/suites/demo/fixtures/x/r.py
 evalctl case add demo --task "do X" --workspace fixtures/x --expect-json '{"exact":"ok"}' --json
 evalctl scorer add demo --name exact --required --json
 evalctl run demo --json
