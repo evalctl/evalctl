@@ -702,7 +702,7 @@ Inspect: `evalctl status <run-id> --json`
 Report: `evalctl report <run-id> --format json`
 Artifact replay: `evalctl report --run-dir <copied-run-dir> --format json`
 
-## v0.3 workflow
+## Workflow
 
 1. Scaffold `evals/suites/code-review/` with `evalctl init`.
 2. Or author a new suite without hand-editing JSON:
@@ -725,7 +725,7 @@ Artifact replay: `evalctl report --run-dir <copied-run-dir> --format json`
    suite before acknowledging it. Use `--inferctl-task TASK` when you want
    best-effort inferctl preflight provenance captured before each runner executes.
    Absence, incompatibility, preflight blocks, and capture failures are warnings;
-   runner execution and report scoring still proceed. evalctl v0.4 captures
+   runner execution and report scoring still proceed. evalctl captures
    preflight only and does not call `inferctl route`.
 7. If a run is interrupted, use `evalctl run --resume <run-id> --json`. Resume uses
    `run.json`, terminal `cases/<id>/state.json` markers, and the original suite snapshot;
@@ -801,5 +801,5 @@ guarantee; evalctl does not fsync files or directories.
 ## Deferred
 
 Compare, inferctl route capture, externally managed shared worker fleets, and
-LLM-as-judge scoring are roadmap items, not v0.3 commands.
+LLM-as-judge scoring are roadmap items, not current commands.
 """
