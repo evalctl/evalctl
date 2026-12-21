@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Security: `run --queue spoolctl` now applies `runner.env_allowlist` to the
+  runner, on new and resumed runs. Before, a queued runner received the invoker's
+  whole shell environment, including API keys. If a queued runner needs a
+  variable, add its name to `env_allowlist`.
+
 ## 1.1.1 - 2026-12-21
 
 Text-only patch release. `contract_version` remains `1.1`.

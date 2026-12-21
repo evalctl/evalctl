@@ -95,24 +95,26 @@ pip install -e .
 Scaffold a project, author a suite, run it, and read the report:
 
 ```bash
-export EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER=1  # or pass --acknowledge-unsandboxed-runner per run
+export EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER=1
 evalctl init --json
 evalctl suite add demo --runner-argv 'python3 $EVALCTL_WORKSPACE/r.py' --json
 mkdir -p evals/suites/demo/fixtures/x
 echo 'print("ok", end="")' > evals/suites/demo/fixtures/x/r.py
 evalctl case add demo --task "do X" --workspace fixtures/x --expect-json '{"exact":"ok"}' --json
 evalctl scorer add demo --name exact --required --json
-evalctl run demo --json
 evalctl doctor --json
 evalctl plan demo --json
-evalctl run demo --inferctl-task code --json
-evalctl run --resume <run-id> --json
+evalctl run demo --run-id demo-1 --json
 evalctl jobs list --limit 50 --json
-evalctl run demo --queue spoolctl --slots 4 --json
-evalctl replay --failed <run-id> --json
-evalctl report <run-id> --format json
-evalctl report <run-id> --format junit > results.xml
+evalctl run --resume demo-1 --json
+evalctl replay --failed demo-1 --json
+evalctl report demo-1 --format json
+evalctl report demo-1 --format junit > results.xml
 ```
+
+This run passes, so `run --resume` and `replay --failed` report that there is
+nothing to do. `--queue spoolctl` and `--inferctl-task` need those tools
+installed; see the sections below.
 
 ## Durable Runs
 
@@ -125,7 +127,9 @@ unfinished case directories, and executes only the remainder.
 
 Reservations are liveness-only `.reservation.json` files with a TTL and
 background heartbeat. A live reservation returns `E_RUN_BUSY`; a stale
-reservation is reclaimed by explicit `--resume`. `jobs list|get|prune` inspects
+reservation is reclaimed by explicit `--resume`. After a killed run, the
+reservation stays live until its TTL ends (default 3600 seconds; set it with
+`--reservation-ttl`). `jobs list|get|prune` inspects
 completed, running, stale, and orphaned local run state and safely prunes only
 with explicit confirmation.
 
@@ -159,7 +163,9 @@ spoolctl (`>= 0.4.11`, speaking contract `>= 2`). A spoolctl reporting a newer
 contract is accepted. Evalctl still prepares workspaces, normalizes stdout and
 stderr, captures workspace diffs, scores cases, and writes terminal markers. If
 spoolctl is absent or incompatible, queued runs fail explicitly; non-queued runs
-do not need spoolctl.
+do not need spoolctl. `runner.env_allowlist` limits queued and synchronous
+runners alike. In evalctl 1.1.1 and earlier, a queued runner receives your whole
+shell environment.
 
 The queue database is per-run at `.spoolctl.db`; evalctl starts one ephemeral
 `spoolctl work --drain` worker per queued run. General externally managed worker
@@ -201,7 +207,7 @@ cannot be resolved by manifest suite name.
 
 ## Command Scorers
 
-`scorer add <suite> --name command --id judge --argv "python3 scorer.py"` adds an
+`scorer add <suite> --name command --id judge --argv "python3 $PWD/scorer.py"` adds an
 external scorer. The scorer receives `EVALCTL_CASE_FILE`,
 `EVALCTL_OUTPUT_FILE`, and `EVALCTL_WORKSPACE`, and emits one JSON verdict.
 

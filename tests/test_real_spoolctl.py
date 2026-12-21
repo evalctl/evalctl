@@ -29,6 +29,7 @@ from evalctl import runner
 from evalctl.integration_contracts import MINIMUM_SPOOLCTL_CONTRACT, MINIMUM_SPOOLCTL_VERSION
 from evalctl.spoolctl import parse_spoolctl_contract, spoolctl_version_supported
 from tests.fakes import REAL_SPOOLCTL_ATTEMPT_KEYS, REAL_SPOOLCTL_SHOW_KEYS, REAL_SPOOLCTL_TERMINAL_JOB_STATES
+from tests.queue_env import assert_queued_env_is_limited
 
 ROOT = Path(__file__).resolve().parents[1]
 CMD = [sys.executable, "-m", "evalctl"]
@@ -350,6 +351,13 @@ class RealSpoolctlQueueTests(unittest.TestCase):
             stdin_run = self.envelope(["run", "stdin-demo", "--run-id", "real-stdin", "--queue", "spoolctl", "--json"], cwd)
             self.assertTrue(stdin_run["data"]["run"]["ok"])
             self.assertEqual(self.runner_json(cwd, "real-stdin", "x")["exit_code"], 0)
+
+    def test_queued_runner_sees_only_allowlisted_variables(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            cwd = Path(td)
+            self.envelope(["init", "--json"], cwd)
+            self.keep_first_case_only(cwd)
+            assert_queued_env_is_limited(self, cwd)
 
     def test_interrupted_queued_run_resumes_and_keeps_the_report_hash(self) -> None:
         # A queued run killed mid-flight must be resumable into the same run id

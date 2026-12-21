@@ -40,8 +40,9 @@ version is always `evalctl capabilities --json`; this page is the human summary.
 Key `run` flags: `--jobs N` (bounded parallelism), `--timeout S`, `--run-id ID`,
 `--queue spoolctl --slots N`, `--reservation-ttl S`, and `--fail-on-fail` (exit
 `6` with `data.fail_on_fail_triggered: true` when any case fails, instead of
-`0`). `plan` accepts the same execution flags as `run` and prints the plan
-without touching disk.
+`0`). `plan` accepts `--jobs`, `--timeout`, `--run-id`, `--resume`, `--queue`,
+`--slots`, and `--inferctl-task`, and prints the plan without touching disk. It
+rejects `--fail-on-fail` and `--reservation-ttl`.
 
 Because they execute the suite's runner and scorer commands as local code, `run`
 and `replay` require the invoker to acknowledge that evalctl is not a sandbox:
@@ -75,7 +76,7 @@ which is what makes a copied run directory reportable anywhere. See
 
 ## Runner environment
 
-Runners and command scorers receive these variables:
+evalctl sets these variables for runners and command scorers:
 
 | Variable | Meaning |
 | --- | --- |
@@ -84,4 +85,18 @@ Runners and command scorers receive these variables:
 | `EVALCTL_OUTPUT_FILE` | Runner response destination |
 | `EVALCTL_TASK_FILE` | Task text file |
 | `EVALCTL_DIFF_FILE` | Review diff file when present |
-| `SOURCE_DATE_EPOCH` | Controls deterministic timestamps, including run `created_ts` |
+
+They also receive the variables named in `runner.env_allowlist` in the suite's
+`suite.json`. The default list is `["PATH", "HOME"]`. No other variable from your
+shell reaches them. If your agent needs an API key, add the name of the key:
+
+```json
+"env_allowlist": ["PATH", "HOME", "ANTHROPIC_API_KEY"]
+```
+
+The same limit applies with `--queue spoolctl`. In evalctl 1.1.1 and earlier it
+does not. See [The spoolctl queue](/docs/spoolctl-queue/).
+
+evalctl itself reads `SOURCE_DATE_EPOCH`. It sets the timestamps that evalctl
+writes, including run `created_ts`. To pass it to the runner, add it to
+`env_allowlist`.

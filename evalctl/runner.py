@@ -31,6 +31,11 @@ from .spoolctl import spoolctl_binary, spoolctl_json
 from .static_contract import EvalctlError
 
 
+def allowlisted_env(runner: dict[str, Any]) -> dict[str, str]:
+    """The invoker's variables that the suite lets its commands see."""
+    return {k: os.environ[k] for k in runner.get("env_allowlist", []) if k in os.environ}
+
+
 def render_runner_arg(arg: str, env: dict[str, str]) -> str:
     for key, value in env.items():
         arg = arg.replace(f"${key}", value)
@@ -107,7 +112,7 @@ def prepare_case_workspace(suite_dir: Path, suite: dict[str, Any], case: dict[st
     runner = suite["runner"]
     timeout = int(timeout_override if timeout_override is not None else runner.get("timeout_seconds") or 300)
     max_bytes = int(runner.get("max_output_bytes") or 5 * 1024 * 1024)
-    env = {k: os.environ[k] for k in runner.get("env_allowlist", []) if k in os.environ}
+    env = allowlisted_env(runner)
     eval_env = {
         "EVALCTL_CASE_FILE": str(input_json.resolve()),
         "EVALCTL_WORKSPACE": str(workspace.resolve()),
@@ -400,8 +405,11 @@ def execute_spoolctl_pending_cases(suite_dir: Path, suite: dict[str, Any], all_c
             warnings.extend(capture_warnings)
         prepared_by_case[case["id"]] = prepared
         job_ids.append(spoolctl_add_case(db_path, run_id, prepared))
+    # Jobs inherit the worker's environment, so the worker gets only what a
+    # synchronous runner would. Allowlisted values must not go through
+    # `spoolctl add --env`: spoolctl stores those in its database in plain text.
     worker = subprocess.Popen([spoolctl_binary(), "work", "--db", str(db_path), "--queue", "evalctl", "--slots", str(slots), "--drain"],
-                              text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                              env=allowlisted_env(suite["runner"]), text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     wait_data = spoolctl_json(["wait", "--db", str(db_path), "--json", *job_ids], allow_exit_codes={0, 6})
     worker_stdout, worker_stderr = worker.communicate(timeout=60)
     if worker.returncode == 4:

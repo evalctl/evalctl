@@ -18,7 +18,11 @@ Before either runs a single command, the invoker must acknowledge this:
 
 ```bash
 evalctl run demo --acknowledge-unsandboxed-runner --json
-# or, for a whole session:
+```
+
+To acknowledge it for a whole shell session:
+
+```bash
 export EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER=1
 ```
 
@@ -31,9 +35,10 @@ acknowledge.
 
 ## The unsandboxed-runner warning
 
-Every `run` and `replay` envelope also carries `W_UNSANDBOXED_RUNNER` — including
-completed-run reuse. It is not situational; it is a standing reminder that the
-runner (and any command scorer) is unsandboxed local code. If you need
+A `run` or `replay` that executes cases also returns `W_UNSANDBOXED_RUNNER`, as
+does a `run` that reuses a completed run. It is a standing reminder that the
+runner (and any command scorer) is unsandboxed local code. The warning is absent
+when there is nothing to resume or replay. If you need
 isolation, provide it around evalctl (containers, VMs, restricted users);
 evalctl won't provide it for you.
 
@@ -48,7 +53,13 @@ evalctl won't provide it for you.
   file and moved into place with `os.replace`, so readers never see a
   half-written file. (This is atomicity, not full crash-durability — evalctl
   does not fsync.)
-- **Output caps.** `EVALCTL_OUTPUT_FILE` raw bytes are capped, with a truthful
+- **Limited environment.** Runners and command scorers receive only the
+  variables that evalctl sets and those named in `runner.env_allowlist` (default
+  `PATH` and `HOME`), with or without `--queue spoolctl`. **In evalctl 1.1.1 and
+  earlier**, a queued runner receives your whole shell environment, including any
+  API keys and tokens in it.
+- **Output caps.** `EVALCTL_OUTPUT_FILE` is capped at `runner.max_output_bytes`
+  (1 MiB in a suite made by `suite add`), with a truthful
   `runner.json.output_truncated` flag and a `W_OUTPUT_TRUNCATED` warning.
 - **Robust serialization.** Non-UTF-8 workspace paths are skipped with
   `W_PATH_UNREADABLE` rather than crashing the run.

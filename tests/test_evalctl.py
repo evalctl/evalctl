@@ -33,6 +33,7 @@ from evalctl.static_contract import now_iso
 from evalctl.processes import run_process
 from tests.fakes import (REAL_SPOOLCTL_ATTEMPT_KEYS, REAL_SPOOLCTL_SHOW_KEYS, REAL_SPOOLCTL_TERMINAL_JOB_STATES,
                          install_fake_inferctl, install_fake_spoolctl, run_fake_tool)
+from tests.queue_env import assert_queued_env_is_limited
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1977,6 +1978,15 @@ class EvalctlCliTests(unittest.TestCase):
         self.keep_first_case_only(cwd)
         self.assertEqual(self.load_cases(cwd)[0]["id"], "cr-pass")
         return install_fake_spoolctl(cwd)
+
+    def test_queued_runner_sees_only_allowlisted_variables(self) -> None:
+        # The worker once inherited the invoker's whole environment and passed
+        # it to every job, so env_allowlist did nothing under --queue spoolctl.
+        with tempfile.TemporaryDirectory() as td:
+            cwd = Path(td)
+            bindir = self.install_single_case_queue(cwd)
+            assert_queued_env_is_limited(
+                self, cwd, extra_env={"PATH": str(bindir) + os.pathsep + os.environ.get("PATH", "")})
 
     def test_queued_classification_covers_every_failure_reason_row(self) -> None:
         # Four of these reasons -- worker_crash, canceled, unknown, and any

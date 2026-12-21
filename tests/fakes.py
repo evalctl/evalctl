@@ -37,10 +37,10 @@ def install_fake_spoolctl(cwd: Path, *, version: str = "0.4.11", capabilities_sh
     instead of spoolctl's output is what hid the duration_ms: 0 bug for two
     releases.
 
-    Two environment variables, read by the `work` path at the moment the
-    attempt record is synthesized, cover the failure_reason values the real
-    binary cannot be driven to produce in CI (worker_crash, canceled, unknown,
-    and any future member):
+    Two environment variables, read by `add`, stored with the job, and applied
+    by `work` when it synthesizes the attempt record, cover the failure_reason
+    values the real binary cannot be driven to produce in CI (worker_crash,
+    canceled, unknown, and any future member):
 
         FAKE_SPOOLCTL_FAILURE_REASON=<string>  override the synthesized reason;
                                                empty string means null
@@ -57,8 +57,9 @@ def install_fake_spoolctl(cwd: Path, *, version: str = "0.4.11", capabilities_sh
     loop cannot be made to lose on demand.
 
     They are environment variables rather than kwargs here because one
-    installed fake must vary per invocation within a single test, and `work` is
-    spawned by evalctl and inherits the test process environment. Neither may
+    installed fake must vary per invocation within a single test. `add` reads
+    them because evalctl starts `work` with only the suite's allowlisted
+    variables, so `work` never sees them. Neither may
     change whether or how the real subprocess runs.
     """
     bindir = cwd / "bin"
@@ -151,7 +152,8 @@ def install_fake_spoolctl(cwd: Path, *, version: str = "0.4.11", capabilities_sh
         "            seq = data.get('next_job', len(data['jobs'])) + 1\n"
         "            data['next_job'] = seq\n"
         "            job_id = 'job-' + str(seq); data['keys'][key] = job_id\n"
-        "            data['jobs'][job_id] = {'id': job_id, 'key': key, 'cwd': cwd, 'env': env, 'command': command, 'timeout': timeout, 'state': 'queued', 'attempts': []}\n"
+        "            data['jobs'][job_id] = {'id': job_id, 'key': key, 'cwd': cwd, 'env': env, 'command': command, 'timeout': timeout, 'state': 'queued', 'attempts': [],\n"
+        "                                    'knobs': {k: v for k, v in os.environ.items() if k.startswith('FAKE_SPOOLCTL_')}}\n"
         "            save(db, data)\n"
         "    emit({'job_id': job_id, 'state': data['jobs'][job_id]['state']})\n"
         "if cmd == 'work':\n"
@@ -186,17 +188,18 @@ def install_fake_spoolctl(cwd: Path, *, version: str = "0.4.11", capabilities_sh
         # its streams are on disk, so they can only rewrite the synthesized
         # attempt record. A knob able to change whether or how the command runs
         # would make this a fake of evalctl's expectations again.
-        "            if 'FAKE_SPOOLCTL_FAILURE_REASON' in os.environ:\n"
-        "                reason = os.environ['FAKE_SPOOLCTL_FAILURE_REASON'] or None\n"
-        "            if 'FAKE_SPOOLCTL_EXIT_CODE' in os.environ:\n"
-        "                raw_code = os.environ['FAKE_SPOOLCTL_EXIT_CODE']\n"
+        "            knobs = job['knobs']\n"
+        "            if 'FAKE_SPOOLCTL_FAILURE_REASON' in knobs:\n"
+        "                reason = knobs['FAKE_SPOOLCTL_FAILURE_REASON'] or None\n"
+        "            if 'FAKE_SPOOLCTL_EXIT_CODE' in knobs:\n"
+        "                raw_code = knobs['FAKE_SPOOLCTL_EXIT_CODE']\n"
         "                exit_code = int(raw_code) if raw_code else None\n"
         "            job['state'] = state\n"
         "            job['attempts'] = [{'attempt_no': 1, 'error': error, 'exit_code': exit_code, 'failure_reason': reason,\n"
         "                                'finished_at': finished_at, 'started_at': started_at, 'state': state,\n"
         "                                'stderr_path': str(err), 'stdout_path': str(out),\n"
         "                                'worker_id': 'fake-' + str(os.getpid()), 'worker_pid': os.getpid()}]\n"
-        "            if os.environ.get('FAKE_SPOOLCTL_DROP_ATTEMPTS'):\n"
+        "            if knobs.get('FAKE_SPOOLCTL_DROP_ATTEMPTS'):\n"
         "                job['state'] = 'canceled'; job['attempts'] = []\n"
         "        save(db, data)\n"
         "    emit({'drained': True})\n"
@@ -214,7 +217,7 @@ def install_fake_spoolctl(cwd: Path, *, version: str = "0.4.11", capabilities_sh
         # Real spoolctl nests the job record and lifts only attempts and events
         # to the top level. Its job.state vocabulary is coarser than an
         # attempt's: done, dead, or canceled.
-        "    attempts = job.pop('attempts', [])\n"
+        "    attempts = job.pop('attempts', []); job.pop('knobs', None)\n"
         "    job['state'] = {'succeeded': 'done', 'failed': 'dead', 'timed_out': 'dead'}.get(job['state'], job['state'])\n"
         "    emit({'attempts': attempts, 'events': [], 'job': job})\n"
         "print('bad fake spoolctl invocation', args, file=sys.stderr); raise SystemExit(2)\n"
