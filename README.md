@@ -8,9 +8,9 @@
 **Local-first evals for agents, not just prompts.**
 
 evalctl treats eval cases as files, runners as shell commands, and results as
-durable artifacts. It scores what agents actually do — files written, diffs
-produced, commands run — on your own machine, with no gateway, dashboard, or
-SaaS account.
+durable artifacts. It scores what agents actually do — files changed, text
+output, exit code — on your own machine, with no gateway, dashboard, or SaaS
+account.
 
 evalctl writes durable run metadata, supports crash resume, inspects local run
 state, diagnoses runtime health, produces side-effect-free execution plans, and
@@ -36,7 +36,7 @@ evalctl is agent-shaped.
 
 | Axis | promptfoo | evalctl |
 | --- | --- | --- |
-| Unit under test | prompt → completion | agent run → files, diffs, command logs, artifacts |
+| Unit under test | prompt → completion | agent run → changed files, text output, exit code |
 | Scoring surface | text of a response | resulting workspace: file diff, expected/forbidden file changes, exit codes, plus text |
 | Execution | in-process, synchronous | synchronous by default; `plan` previews actions, `doctor` diagnoses state, `run --resume` resumes crashed runs; optional `--queue spoolctl` delegates runner execution |
 | Model context | provider API keys | Optional [inferctl](https://inferctl.dev) preflight provenance through `run --inferctl-task`; route capture remains deferred |
