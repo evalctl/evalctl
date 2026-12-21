@@ -51,7 +51,7 @@ another agent or teammate who never had your shell history.
 
 ## Determinism
 
-The plain synchronous `report_hash` is byte-stable across versions for the same
-inputs (it stayed identical from v0.2 to v0.3). `SOURCE_DATE_EPOCH` controls the
-run's `created_ts`, so manifest-shape parity is reproducible. Durability sidecars
+`report` on the same run directory returns the same `report_hash` each time, and
+so does `report` on a copy of it. `SOURCE_DATE_EPOCH` controls the run's
+`created_ts`. Durability sidecars
 are excluded from `report_hash` by design.

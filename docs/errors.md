@@ -81,21 +81,22 @@ Warnings never fail a command; they annotate the envelope.
 
 | Code | Where |
 | --- | --- |
-| `W_UNSANDBOXED_RUNNER` | present on every `run`/`replay` envelope |
+| `W_UNSANDBOXED_RUNNER` | `run`/`replay` executed cases, or `run` reused a completed run |
+| `W_PLAN_BLOCKED` | `plan` found that the run cannot start now; the message gives the reason |
 | `W_RUNNER_UNRESOLVED` | `validate` could not resolve the runner executable now |
-| `W_PARTIAL_RUN` | some cases did not complete cleanly |
+| `W_PARTIAL_RUN` | some cases ended in `error`, such as a runner timeout |
 | `W_REPLAY_CASE_ABSENT` | a selected case is missing from the current suite |
 | `W_NOTHING_TO_REPLAY` | no failed/errored cases to replay |
 | `W_RESUME_NOTHING_PENDING` | resume found no unfinished cases |
 | `W_RESERVATION_RECLAIMED` | a stale reservation was reclaimed |
-| `W_TEXT_DIFF_APPROXIMATED` | a text diff was approximated |
+| `W_TEXT_DIFF_APPROXIMATED` | reserved; this release does not emit it |
 | `W_OUTPUT_TRUNCATED` | runner output exceeded the byte cap |
 | `W_PATH_UNREADABLE` | a workspace path was skipped (e.g. non-UTF-8) |
 | `W_CASE_ADD_REJECTED` | `case add --stdin` rejected one or more piped records |
 | `W_INFERCTL_ABSENT` | `--inferctl-task` requested, but inferctl is not installed |
 | `W_INFERCTL_INCOMPATIBLE` | installed inferctl failed the version/contract check |
 | `W_INFERCTL_PREFLIGHT_BLOCKED` | inferctl preflight refused the run |
-| `W_INFERCTL_CAPTURE_FAILED` | inferctl route/provenance capture failed |
+| `W_INFERCTL_CAPTURE_FAILED` | inferctl preflight capture failed |
 
 The `E_INFERCTL_*` and `W_INFERCTL_*` codes arise around the optional inferctl
 preflight integration. `run --inferctl-task TASK` captures per-case preflight
@@ -110,8 +111,10 @@ run continues with a degradation warning.
   code. Inspect the suite, then pass `--acknowledge-unsandboxed-runner` or set
   `EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER=1`. The acknowledgment must come from
   the invoker; a suite-file field cannot satisfy it.
-- **`E_RUN_BUSY`** — a live reservation holds the run. Wait, or take it over with
-  an explicit `run --resume`. Retryable.
+- **`E_RUN_BUSY`** — the run id is in use. The message gives one of two causes. If
+  the reservation is live, wait: `run --resume` is refused too. If the run is
+  incomplete and its reservation has expired, use `run --resume <run-id>`. See
+  [Durable runs](/docs/durable-runs/).
 - **`E_RUN_IN_FLIGHT`** — `report` was asked for a run that exists but has not
   finalized, so there is no deterministic report yet. Retryable once the run
   finishes; use `status <run-id>` to watch live progress in the meantime. `status`

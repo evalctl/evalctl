@@ -41,12 +41,21 @@ the remainder, and finalizes the **original** run id.
 Concurrency safety is a liveness file, not a lock server. Each run holds a
 `.reservation.json` with a TTL and a background heartbeat:
 
-- A **live** reservation makes a competing `run` return `E_RUN_BUSY` (retryable,
-  exit `4`).
+- A **live** reservation makes a competing `run` or `run --resume` return
+  `E_RUN_BUSY` (retryable, exit `4`).
 - A **stale** reservation is reclaimed by an explicit `--resume`, which emits
   `W_RESERVATION_RECLAIMED`.
 
 No daemon or lock server is required.
+
+evalctl does not check whether the process is still alive. After a killed run,
+`run --resume` returns `E_RUN_BUSY` until the reservation expires. The default
+TTL is 3600 seconds, so the wait can be up to one hour. To shorten it, start the
+run with a lower TTL:
+
+```bash
+evalctl run demo --reservation-ttl 60 --acknowledge-unsandboxed-runner --json
+```
 
 ## Inspecting run state
 
@@ -57,7 +66,17 @@ evalctl jobs prune --yes --json
 ```
 
 `jobs` inspects completed, running, stale, and orphaned local run state and
-prunes only with explicit confirmation (`--yes`/`--force`).
+prunes only with explicit confirmation (`--yes`/`--force`). Without it, `prune`
+lists the candidates and changes nothing.
+
+`prune` acts on two states and leaves completed and running runs alone:
+
+- **Stale**: an unfinished run whose reservation has expired. `prune` removes the
+  reservation and keeps the run directory. The run is then orphaned.
+- **Orphaned**: an unfinished run with no reservation. `prune` **deletes the run
+  directory**, including any finished cases.
+
+Resume a run that you want to keep before you prune.
 
 ## Sidecars are operational, not canonical
 
