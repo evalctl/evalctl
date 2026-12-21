@@ -12,11 +12,11 @@ durable artifacts. It scores what agents actually do — files written, diffs
 produced, commands run — on your own machine, with no gateway, dashboard, or
 SaaS account.
 
-v0.4 writes durable run metadata, supports crash resume, adds local run-state
-inspection, diagnoses runtime health, produces side-effect-free execution plans,
-and can optionally delegate runner execution to
+evalctl writes durable run metadata, supports crash resume, inspects local run
+state, diagnoses runtime health, produces side-effect-free execution plans, and
+can optionally delegate runner execution to
 [spoolctl](https://github.com/Ozhiaki/spoolctl). The standalone synchronous path
-remains complete and requires no external service. [inferctl](https://inferctl.dev)
+is complete and requires no external service. [inferctl](https://inferctl.dev)
 preflight provenance can be captured before runner execution without changing
 report scoring.
 
@@ -37,20 +37,22 @@ evalctl is agent-shaped.
 | Axis | promptfoo | evalctl |
 | --- | --- | --- |
 | Unit under test | prompt → completion | agent run → files, diffs, command logs, artifacts |
-| Scoring surface | text of a response | resulting workspace: git diff, expected/forbidden file changes, exit codes, plus text |
-| Execution | in-process, synchronous | v0.4 synchronous by default; `plan` previews actions, `doctor` diagnoses state, `run --resume` resumes crashed runs; optional `--queue spoolctl` delegates runner execution |
+| Scoring surface | text of a response | resulting workspace: file diff, expected/forbidden file changes, exit codes, plus text |
+| Execution | in-process, synchronous | synchronous by default; `plan` previews actions, `doctor` diagnoses state, `run --resume` resumes crashed runs; optional `--queue spoolctl` delegates runner execution |
 | Model context | provider API keys | Optional [inferctl](https://inferctl.dev) preflight provenance through `run --inferctl-task`; route capture remains deferred |
 
 ## Status
 
-Python pre-release. The standalone synchronous path is complete and needs no
-external service. v0.4 provides:
+Stable. Version 1.0.0 was the first stable machine-contract release, and 1.1.0
+added JUnit export. The standalone synchronous path needs no external service.
+evalctl provides:
 
 - **Authoring** — scaffold (`init`), `validate`, and CLI verbs to build suites.
 - **Running** — bounded-parallel run execution, side-effect-free `plan`, crash
   resume, and `doctor` runtime diagnostics.
-- **Results** — durable run metadata, `status`, `report`, deterministic local
-  scorers, command scorers, and bounded local jobs inspection.
+- **Results** — durable run metadata, `status`, `report` as markdown, JSON or
+  JUnit XML, deterministic local scorers, command scorers, and bounded
+  local jobs inspection.
 - **Replay** — execution replay for failed cases, and artifact replay from a
   copied run directory.
 - **Contract** — truthful warnings and errors, real schema output, and a
@@ -95,7 +97,9 @@ Scaffold a project, author a suite, run it, and read the report:
 ```bash
 export EVALCTL_ACKNOWLEDGE_UNSANDBOXED_RUNNER=1  # or pass --acknowledge-unsandboxed-runner per run
 evalctl init --json
-evalctl suite add demo --runner-argv "python3 $EVALCTL_WORKSPACE/r.py" --json
+evalctl suite add demo --runner-argv 'python3 $EVALCTL_WORKSPACE/r.py' --json
+mkdir -p evals/suites/demo/fixtures/x
+echo 'print("ok", end="")' > evals/suites/demo/fixtures/x/r.py
 evalctl case add demo --task "do X" --workspace fixtures/x --expect-json '{"exact":"ok"}' --json
 evalctl scorer add demo --name exact --required --json
 evalctl run demo --json
@@ -107,6 +111,7 @@ evalctl jobs list --limit 50 --json
 evalctl run demo --queue spoolctl --slots 4 --json
 evalctl replay --failed <run-id> --json
 evalctl report <run-id> --format json
+evalctl report <run-id> --format junit > results.xml
 ```
 
 ## Durable Runs
@@ -156,7 +161,7 @@ stderr, captures workspace diffs, scores cases, and writes terminal markers. If
 spoolctl is absent or incompatible, queued runs fail explicitly; non-queued runs
 do not need spoolctl.
 
-The queue database is per-run at `.spoolctl.db`; v0.4 starts one ephemeral
+The queue database is per-run at `.spoolctl.db`; evalctl starts one ephemeral
 `spoolctl work --drain` worker per queued run. General externally managed worker
 fleets are not part of this release.
 
@@ -169,7 +174,7 @@ Queued spoolctl runs capture the same artifacts before enqueue. Absence,
 incompatibility, parse failures, timeouts, and policy/readiness blocks are
 warnings; the runner still executes and scoring proceeds.
 
-The v0.4 capture mode is `preflight` only. `inferctl route` is not called, and
+The capture mode is `preflight` only. `inferctl route` is not called, and
 report projection is unchanged, so `report_hash` remains comparable to an
 equivalent run without inferctl.
 
