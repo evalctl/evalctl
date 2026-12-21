@@ -43,7 +43,7 @@ pip install -e .
 ## Verify
 
 ```bash
-evalctl --version   # 1.1.2
+evalctl --version   # 1.1.3
 evalctl capabilities --json
 ```
 

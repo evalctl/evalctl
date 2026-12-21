@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.1.3 - 2026-12-21
+
+Patch release for queued runs. `contract_version` remains `1.1`.
+
 - Fixed a queued run that never ended when its spoolctl worker failed to start,
   was killed, or was stopped. The run now returns an error, and
   `run --resume` continues it.
