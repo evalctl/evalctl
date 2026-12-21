@@ -1,6 +1,6 @@
 ---
 title: Braintrust alternatives for evaluating agents
-description: Open-source and hosted alternatives to Braintrust, sorted by the job you need done. LangSmith, Langfuse, Phoenix, Weave, DeepEval, promptfoo, evalctl.
+description: Alternatives to Braintrust, sorted by the job you need done. Covers LangSmith, Weave, Langfuse, Phoenix, DeepEval, promptfoo and more.
 bucket: project
 order: 11.5
 draft: false
@@ -8,123 +8,73 @@ draft: false
 
 # Braintrust alternatives for evaluating agents
 
-To pick an alternative to Braintrust, first decide which part of Braintrust you
-need. Braintrust does several jobs in one hosted platform. Most alternatives do one
-or two of them. This page sorts the alternatives by job and links to a detailed
-comparison for each.
+The best alternative depends on which part of Braintrust you need. Braintrust stores
+datasets, scores outputs, keeps a history of experiments, and shows it all in a team
+dashboard. Few tools do all of that. evalctl is our tool, and it is the right choice
+for only one of the jobs below.
 
-**Research baseline.** Each tool's facts come from its detailed comparison page,
-which pins the source repository to a commit (checked 2026-09-20). Braintrust facts
-come from the [Braintrust eval SDK docs](https://www.braintrust.dev/docs/start/eval-sdk)
-and [`braintrustdata/autoevals`](https://github.com/braintrustdata/autoevals).
-evalctl is our tool.
+| If you need | Look at |
+| --- | --- |
+| A similar hosted platform | LangSmith or W&B Weave |
+| Ready-made evaluators, run for you | Patronus |
+| A platform on your own servers | Langfuse or Arize Phoenix |
+| Ready-made metrics in Python tests | DeepEval |
+| To compare prompts and models from the command line | promptfoo |
+| Large evaluations, or ready-made benchmarks | Inspect |
+| To check which files a coding agent changed | evalctl |
 
-## What Braintrust does
+## Hosted platforms
 
-You write an `Eval()` from three parts: a dataset of inputs and expected outputs, a
-task to test, and scoring functions. Braintrust records each run as an experiment,
-stores it in its cloud, and shows it in a dashboard where a team can compare
-versions ([eval SDK](https://www.braintrust.dev/docs/start/eval-sdk)). Scores come
-from the `autoevals` library, which has code-based scorers such as `ExactMatch` and
-LLM-as-judge scorers, or from scorers you write.
+**[LangSmith](/docs/comparisons/evalctl-vs-langsmith/)** is the closest match. It has
+datasets, experiments, tracing and a team dashboard. It comes from LangChain.
+Self-hosting needs the Enterprise plan.
 
-So Braintrust gives you four things: datasets, a scorer library, stored experiments,
-and a shared dashboard. It needs an account and a Braintrust API key.
+**[W&B Weave](/docs/comparisons/evalctl-vs-weave/)** is a good choice if your team
+already uses Weights & Biases. It scores outputs over a dataset and shows the results
+next to your other experiments.
 
-## Pick by the job you need
+**[Patronus](/docs/comparisons/evalctl-vs-patronus/)** runs evaluators for you. They
+look for problems such as factual errors, hallucination and personal data.
 
-| You need | Look at | Why |
-| --- | --- | --- |
-| A hosted team platform like Braintrust, from a different vendor | LangSmith, W&B Weave | Both store datasets and experiments and show them in a shared UI. |
-| The same team features, but on your own servers | Langfuse, Arize Phoenix | Both are open source and self-hostable with Docker. |
-| Ready-made scorers for LLM and RAG output, run locally | DeepEval | Open source, pytest-style tests, 50+ metrics. Most metrics call an LLM judge. |
-| To compare prompts and models from the command line | promptfoo | Open source (MIT) CLI. Runs prompts across providers and grades the answers. |
-| Evaluations across a large dataset of tasks, in your own code | Inspect | Open source (MIT) Python framework with 200+ pre-built evaluations. |
-| A local check on what a coding agent changed, with no account | evalctl | Scores files, diffs, commands and exit codes. Keeps no history or dashboard. |
+## Platforms you can host yourself
 
-## Hosted team platforms
+**[Langfuse](/docs/comparisons/evalctl-vs-langfuse/)** is open source. It traces your
+application and scores the traces. To host it, you must run Postgres, ClickHouse,
+Redis and object storage. There is also a cloud version.
 
-These replace Braintrust most directly. You keep the same workflow: a dataset,
-scorers, stored experiments and a dashboard for the team.
+**[Arize Phoenix](/docs/comparisons/evalctl-vs-phoenix/)** also traces your
+application and scores the traces. It is easier to try, because it can run as one
+local server.
 
-- **LangSmith**, from LangChain, stores datasets, records traces from your deployed
-  application, and keeps a history of experiments in a shared dashboard. See
-  [evalctl vs LangSmith](/docs/comparisons/evalctl-vs-langsmith/).
-- **W&B Weave**, from Weights & Biases, runs an `Evaluation` over a `Dataset` with
-  scoring functions and logs the results to the W&B platform. It needs a W&B
-  account. See [evalctl vs W&B Weave](/docs/comparisons/evalctl-vs-weave/).
-- **Patronus** scores LLM output with managed evaluators that run on Patronus
-  infrastructure, such as factual accuracy, hallucination and PII detection, and
-  tracks experiments over a dataset. See
-  [evalctl vs Patronus AI](/docs/comparisons/evalctl-vs-patronus/).
+Braintrust offers its own on-premises option on the [Enterprise
+plan](https://www.braintrust.dev/pricing).
 
-## Open-source platforms you can host yourself
+## Tools that run on your machine
 
-Choose one of these if you want a team platform but don't want your traces and
-results in a vendor's cloud. Both are servers with a UI, so someone has to run them.
+These need no team server. They do not replace Braintrust's shared history.
 
-- **Langfuse** traces an LLM application and scores the traces with model-based,
-  code-based or human evaluators. You can use Langfuse Cloud or self-host it with
-  Docker. Self-hosting needs Postgres, ClickHouse, Redis and object storage. See
-  [evalctl vs Langfuse](/docs/comparisons/evalctl-vs-langfuse/).
-- **Arize Phoenix** traces an application step by step and scores its spans. It
-  runs as a local server at `localhost:6006`, or self-hosted on Docker or
-  Kubernetes. See [evalctl vs Arize Phoenix](/docs/comparisons/evalctl-vs-phoenix/).
+**[DeepEval](/docs/comparisons/evalctl-vs-deepeval/)** has over 50 metrics for LLM and
+RAG output, in the style of pytest. Most of them call an LLM judge, so you need a
+model API key.
 
-Both put tracing first. Evaluation runs on the traces they capture. If you don't
-need traces, they are more than you need.
+**[promptfoo](/docs/comparisons/evalctl-vs-promptfoo/)** runs the same prompts on
+several models and scores the answers. It also does red teaming.
 
-## Open-source libraries and CLIs
+**[Inspect](/docs/comparisons/evalctl-vs-inspect/)** is a Python framework from the UK
+AI Security Institute. It has over 200 ready-made evaluations, and it can run agents
+in Docker sandboxes.
 
-These run on your machine and need no server or account. They don't give you
-Braintrust's shared experiment history. Some pair with an optional cloud service.
-
-- **DeepEval** scores the quality of LLM and RAG output: relevance, faithfulness
-  to sources, hallucination and safety. You write tests in pytest style. Most of
-  its metrics call an LLM judge, so a run needs a model API key by default. The
-  optional Confident AI cloud adds dashboards. See
-  [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/).
-- **promptfoo** tests the answers a model gives. You write a config of prompts, run
-  it across models and providers, and grade the answers with assertions or a model
-  rubric. It also does red teaming. It needs a model API key. See
-  [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/).
-- **Inspect**, from the UK AI Security Institute, is a Python framework of
-  datasets, solvers and scorers. It ships over 200 pre-built evaluations and can
-  run tool-using tasks in Docker sandboxes. See
-  [evalctl vs Inspect AI](/docs/comparisons/evalctl-vs-inspect/).
-
-## evalctl: a local check for agent changes
-
-evalctl doesn't replace Braintrust, because it has no datasets, experiment history
-or dashboard. It runs your agent and scores what the agent did to your workspace:
-the files it wrote, the diffs it made, the commands it ran and the exit codes.
-
-It installs with `pip`. It needs no account, no server and no model API key to
-run. Each run writes one results file that you can commit, and another machine can
-re-check it offline. You can run it in continuous integration next to Braintrust,
-or without it. See [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/).
-
-## Don't say
-
-- Don't say Braintrust only uses LLM judges. `autoevals` has code-based scorers
-  such as `ExactMatch`, and you can write your own.
-- Don't call evalctl a replacement for Braintrust. It keeps no shared record of
-  runs.
-- Don't say Langfuse or Phoenix can't run locally. Both are open source and
-  self-hostable. They run as servers with a UI.
-- Don't say DeepEval or promptfoo need an account. Both are local and open source.
-  They need a model API key for their judge-based scoring.
+**[evalctl](/docs/comparisons/evalctl-vs-braintrust/)** runs a coding agent on your
+test cases and checks which files it changed. It has no datasets, dashboard, history
+or built-in LLM judge. Use it for that one check, alone or next to a platform.
 
 ## See also
 
-- [Tools for evaluating AI agents, compared](/docs/comparisons/): all comparisons,
-  sorted by the question each tool answers.
+- [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/): a direct comparison of the two
+- [All comparisons](/docs/comparisons/)
 
 ## Sources
 
-- Braintrust eval SDK (Eval, dataset/task/scores, experiments):
-  [braintrust.dev/docs/start/eval-sdk](https://www.braintrust.dev/docs/start/eval-sdk)
-- Braintrust `autoevals` scorers:
-  [github.com/braintrustdata/autoevals](https://github.com/braintrustdata/autoevals)
-- Each alternative's sources, pinned to a commit or release, are listed at the end
-  of its detailed comparison page linked above.
+- [Braintrust: run evaluations in code](https://docs.braintrust.dev/evaluate/run-in-code), checked 2026-12-21
+- [Braintrust pricing](https://www.braintrust.dev/pricing), checked 2026-12-21
+- Each comparison page linked above lists the sources for that tool.

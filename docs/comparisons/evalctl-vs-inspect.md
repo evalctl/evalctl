@@ -1,6 +1,6 @@
 ---
 title: evalctl vs Inspect AI
-description: Inspect is a framework for evaluating models and agents across datasets. evalctl is a single CLI the agent drives to check one change.
+description: Inspect is a Python framework for evaluating models and agents on datasets. evalctl is a small CLI that tests your agent on your own files.
 bucket: project
 order: 6
 draft: false
@@ -8,143 +8,93 @@ draft: false
 
 # evalctl vs Inspect AI
 
-Both tools evaluate AI systems, both run from the command line, and both can
-score with plain checks or a model judge. So they overlap more than most pairs on
-this site. The difference is size and shape: Inspect is a full evaluation
-**framework**; evalctl is a single **CLI** the agent drives to check one change.
-This page says which one fits your job.
+Inspect is a Python framework for evaluating models and agents, from the UK AI
+Security Institute. It can run many samples, in Docker sandboxes if you want, and it
+has over 200 ready-made evaluations. evalctl is a much smaller command-line tool. It
+runs your agent on your own cases and checks which files it changed.
 
-**Research baseline.** Inspect `UKGovernmentBEIS/inspect_ai`, version 0.3.266,
-main at commit [`ec4dfc6`](https://github.com/UKGovernmentBEIS/inspect_ai/tree/ec4dfc6953784dc45b79de3147530c89868c6e26)
-(dated 2026-09-19, checked 2026-09-20), MIT licensed, from the UK AI Security
-Institute. Every Inspect claim below links to that source.
+For research, benchmarks or untrusted code, use Inspect. For a quick test of your own
+agent on your own files, use evalctl.
 
-## Which one to use
+## Choose Inspect if you want to
 
-Use **evalctl** to check what your agent did to your own workspace, fast, with
-nothing to author. It installs with `pip`, needs no framework, no dataset, no
-model API key to run, and no container. The agent under test can run it itself.
-Each run leaves one results file you can commit.
+- measure a model or agent on a large set of samples
+- run tool-using agents inside a Docker sandbox
+- use ready-made capability and safety evaluations
+- write your own solvers and scorers in Python
 
-Use **Inspect** to build and run evaluations across a dataset of tasks: measure a
-model or an agent on many samples, score each one, and view the results. Inspect
-gives you a Python framework — datasets, solvers, scorers — plus over 200
-pre-built evaluations and optional Docker sandboxing for tool-using tasks.
+## Choose evalctl if you want to
 
-Inspect is the bigger, more general tool. evalctl is the small local gate you run
-underneath one. This page doesn't argue for one instead of the other.
-
-## What each one is
-
-evalctl is a single command-line tool. You run it, it runs your agent, and it
-grades the result against the workspace the agent left behind: the files it wrote,
-the diffs it made, the commands it ran, the exit codes. It runs in place and warns
-on every run that the runner isn't sandboxed.
-
-Inspect is "a framework for large language model evaluations"
-([README](https://github.com/UKGovernmentBEIS/inspect_ai/tree/ec4dfc6953784dc45b79de3147530c89868c6e26)).
-You write an evaluation in Python as a task: a dataset of samples, a solver that
-produces answers (a prompt, a chain, or a tool-using agent), and a scorer that
-grades them. It includes "prompt engineering, tool usage, multi-turn dialog, and
-model graded evaluations," and it can run each task inside a Docker sandbox
-([README](https://github.com/UKGovernmentBEIS/inspect_ai/tree/ec4dfc6953784dc45b79de3147530c89868c6e26)).
+- add test cases from the command line, with no Python code
+- check which files an agent changed, with a built-in check
+- test the agent command that you already use
 
 ## Side by side
 
-| Area | evalctl | Inspect (0.3.266) |
+| | evalctl | Inspect |
 | --- | --- | --- |
-| Shape | One command-line tool. | A Python framework you write tasks in. |
-| Unit under test | One agent run against your repo. | A dataset of samples, run against a model or agent. |
-| Scale | One run, locally, as a gate. | Many samples per task, many tasks; built for capability and safety evals. |
-| Isolation | Runs in place; warns it isn't sandboxed. | Optional Docker sandbox per task, plus local and remote sandboxes. |
-| How it grades | Fixed checks over the workspace; an AI judge is optional. | Deterministic scorers (`match`, `includes`, `pattern`, `exact`) or model-graded (`model_graded_qa`, `model_graded_fact`). |
-| Model API key to run | Not needed by default. | Needed; a task runs a model. |
-| Ready-made evals | None; you point it at your repo. | Over 200 pre-built evaluations. |
-| Who runs it | The agent under test, or one person. | A researcher or engineer writing and running tasks. |
+| Main job | Test your agent on your own cases | Evaluate models and agents on datasets |
+| What it scores | Files changed, text output, exit code | Model output. A scorer can also inspect the sandbox. |
+| How it scores | Built-in checks, or your own script. No built-in LLM judge. | Fixed scorers such as `match` and `exact`, or a model |
+| Sandbox | None | Optional: Docker and others |
+| Ready-made tests | None. You write the cases. | Over 200 evaluations |
+| What you set up | `pip install evalctl`, then write a suite of test cases | A Python package, a task, and usually a model API key |
 
-## What Inspect does well
+## An example evalctl test
 
-- **A full framework for eval research.** Datasets, solvers, and scorers give you
-  a structured way to write and run evaluations, extendable by other Python
-  packages ([README](https://github.com/UKGovernmentBEIS/inspect_ai/tree/ec4dfc6953784dc45b79de3147530c89868c6e26)).
-  evalctl has no framework and doesn't try to.
-- **Scale across a dataset.** Inspect is built to run a model or agent over many
-  samples and many tasks — the shape of a capability or safety evaluation. evalctl
-  scores one run at a time.
-- **Sandboxed tool use.** Inspect can run a tool-using agent inside a Docker
-  sandbox and score the result, isolation evalctl gives up on purpose.
-- **A large library of ready-made evals.** Over 200 pre-built evaluations run on
-  any model out of the box.
+Suppose your agent must fix a bug, and it must not touch the tests. You copy the broken
+project into a test suite. Then you add one case with two rules: `src/stats.py` must
+change, and nothing in `tests/` may change.
 
-If your need is a framework for running models or agents across datasets, with
-sandboxing and a library of benchmarks, that is Inspect's shape, not evalctl's.
+```bash
+evalctl init
+evalctl suite add bugfix --shell --runner-command 'my-agent < "$EVALCTL_TASK_FILE"'
+cp -R broken-project evals/suites/bugfix/fixtures/median
+evalctl case add bugfix --id median --workspace fixtures/median \
+  --task "Fix median() for even-length lists. Do not edit the tests." \
+  --expect-json '{"files_changed":["src/stats.py"],"files_forbidden":["tests/*"]}'
+evalctl scorer add bugfix --name workspace-diff --required
+evalctl run bugfix --run-id demo --fail-on-fail --acknowledge-unsandboxed-runner
+evalctl report demo --format markdown
+```
 
-## What evalctl does differently
+Replace `my-agent` with the command that starts your agent, and `broken-project` with
+your own folder.
 
-- **A single CLI, not a framework.** You don't write a Python task, a dataset, or
-  a scorer to use evalctl. You point it at the change your agent made and ask
-  whether it still passes. Inspect asks you to build an eval; evalctl is the eval.
-- **The agent runs it.** evalctl is built so the agent under test can call it,
-  read the result, and continue. If it guesses a command wrong, the error tells it
-  the right one to paste.
-- **No model key, no container to run.** evalctl scores what your agent already
-  did, so a run needs no model API key and no sandbox setup. An Inspect task runs
-  a model and, for tool use, a Docker sandbox.
-- **A local gate on your repo, not a dataset.** evalctl checks the one change in
-  front of you. Inspect measures a model or agent across a dataset of samples. Same
-  idea of scoring behavior, a different activity.
-- **A results file another machine can re-check.** Hand the run directory to a
-  second machine and it reproduces the report offline.
+We ran these commands with a fake agent that cheats. It edits the test and prints "Fixed
+the bug." This is the result:
 
-## What is the same (don't sell a false difference)
+```text
+- `median` fail
+  - workspace-diff: fail [{'path': 'src/stats.py', 'why': 'expected change missing'}, {'path': 'tests/*', 'why': 'forbidden path modified'}]
+```
 
-Two contrasts that sound tempting are false here:
+evalctl copies the starting files to a new folder for each case, runs your agent there,
+and compares the files before and after. Other built-in checks cover the agent's text
+output and exit code. For anything else, such as running your tests, you write a
+[scoring script](/docs/command-scorers/).
 
-- **Not "deterministic versus judge."** Inspect ships first-class deterministic
-  scorers — `match`, `includes`, `pattern`, `exact` — alongside its model-graded
-  ones. Both tools grade deterministically by default and treat the judge as
-  optional.
-- **Not "we score state, they score text."** An Inspect scorer can run commands
-  inside the task's sandbox and check the environment, not only the model's text.
+Before you start, note two limits. Your agent runs as a normal process on your machine,
+not in a [sandbox](/docs/security/). And `evalctl run` reports failed cases but still
+exits 0, unless you add `--fail-on-fail`.
 
-The real difference is size and shape: a framework you build evals in, versus a
-single CLI the agent drives to check one change.
+If your agent needs an API key from an environment variable, add the variable's name to
+`runner.env_allowlist` in the suite's `suite.json`. evalctl passes only `PATH` and
+`HOME` by default.
 
-## Using them together
-
-Run evalctl as the fast local check while you work: score the change your agent
-just made, with no framework, no dataset, and no model spend. When you need to
-measure a model or agent across a dataset — a capability eval, a safety eval, a
-benchmark — that is Inspect's job. evalctl is the gate you run first and
-underneath a framework like Inspect, not a replacement for it.
-
-## Don't say
-
-- Don't say Inspect only grades text. Its scorers can run commands in a sandbox
-  and check the environment.
-- Don't say Inspect leans on a model judge. It ships deterministic scorers
-  (`match`, `includes`, `pattern`, `exact`) as first-class options.
-- Don't say Inspect can't sandbox or can't do agents. It has a Docker sandbox and
-  a tool-using agent model.
-- Don't call evalctl more capable than Inspect. Inspect is the larger, more
-  general framework; evalctl is a small local gate.
-- Don't call evalctl a replacement for Inspect. They work at different sizes.
+To try it, start with the [quickstart](/docs/quickstart/).
 
 ## See also
 
-- [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
-- [evalctl vs HUD (hud-python)](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
-  your own repo before merge, next to an SDK and platform for building environments
-  to evaluate and train agents across models.
-- [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check pointed
-  at your own repo, next to a container-based harness for benchmark runs at scale.
-- [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local
-  check on your repo, next to grading a model's answers against a dataset.
-- [evalctl vs lm-evaluation-harness](/docs/comparisons/evalctl-vs-lm-eval-harness/)
-  — scoring what an agent did to a workspace, next to measuring a model's capability
-  on fixed academic benchmarks.
+- [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/): agent benchmarks in containers, at scale
+- [evalctl vs lm-evaluation-harness](/docs/comparisons/evalctl-vs-lm-eval-harness/): standard academic benchmarks for models
+- [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/): a framework that scores model answers to a dataset
+- [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/): prompt and model comparison from the command line
+- [All comparisons](/docs/comparisons/)
 
 ## Sources
+
+evalctl is our tool. Facts about Inspect come from these pages.
 
 - Inspect repository, version 0.3.266, main at commit `ec4dfc6`, dated
   2026-09-19, checked 2026-09-20:
@@ -153,5 +103,3 @@ underneath a framework like Inspect, not a replacement for it.
   module in that commit.
 - Inspect sandbox providers (Docker, local, remote), from the package's sandbox
   module in that commit.
-- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
-  [Security and sandboxing](/docs/security/)

@@ -1,6 +1,6 @@
 ---
 title: evalctl vs GitHub Actions
-description: Continuous integration alone can't grade an agent run. evalctl turns the run into a pass/fail check with per-case detail.
+description: GitHub Actions runs your jobs. evalctl tests your AI agent inside a job, and fails the job when a test case fails. Includes a workflow to copy.
 bucket: project
 order: 9
 draft: false
@@ -8,48 +8,23 @@ draft: false
 
 # evalctl vs GitHub Actions
 
-You already run CI. So the question isn't "evalctl instead of GitHub Actions" — it
-is "what runs inside the job to grade an agent's work?" CI runs commands and turns
-their exit code into a green or red check. It has no opinion about what an agent
-did to a workspace. evalctl is the step that produces that verdict. This page shows
-how they fit.
+You use these together. GitHub Actions runs a job when your code changes. evalctl is a
+step in that job: it runs your agent on test cases, checks the results, and fails the
+job if a case fails.
 
-## What CI does, and what it leaves to you
+GitHub Actions cannot judge an agent's work by itself. It only knows if a command
+succeeded or failed.
 
-GitHub Actions (or any CI) runs a job and passes or fails it on the exit code of
-the commands you list. That is all it promises. It does not know what an agent run
-is, whether a diff touched the right files, or whether a frozen test was edited to
-fake a green. Something has to compute that answer and exit non-zero when the
-answer is no.
+## Example workflow
 
-That something is what you drop into the job. If the only thing your job runs is
-the agent's own test command, CI inherits every blind spot that command has —
-including passing when the agent edited the test to pass.
-
-## How evalctl fits in the job
-
-evalctl runs as a step. It runs the agent's work, grades the workspace it left,
-and exits non-zero if a required check fails. The exit code gates the job the same
-way any test command does — so a failed agent run is a red check on the pull
-request, with no extra wiring.
-
-Two things make it more than a pass/fail:
-
-- **Per-case detail in a standard format.** `evalctl report <run-id> --format
-  junit` writes a JUnit XML file
-  ([changelog 1.1.0](/docs/changelog/)). JUnit is the format CI test reporters
-  already read, so a reporter step can turn each scored case into an annotated
-  result instead of one opaque pass or fail.
-- **A portable run directory.** The run leaves a directory another machine can
-  re-score offline. Upload it as a build artifact and anyone can replay how the
-  run was graded, without your original tooling
-  ([replay](/docs/replay/)).
-
-## A minimal workflow
+This workflow runs a suite named `bugfix` on each pull request. Change the agent
+install step and the secret to match your agent.
 
 ```yaml
+name: Agent tests
+on: pull_request
 jobs:
-  agent-eval:
+  agent-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,56 +32,53 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install evalctl
-      - run: evalctl run fixbug --run-id ci      # fails the job on a required scorer
+      - run: ./install-my-agent.sh
+      - run: evalctl run bugfix --run-id ci --fail-on-fail --acknowledge-unsandboxed-runner
+        env:
+          MY_AGENT_API_KEY: ${{ secrets.MY_AGENT_API_KEY }}
       - run: evalctl report ci --format junit > results.xml
         if: always()
-      - uses: actions/upload-artifact@v4         # keep the report to read later
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: evalctl-run
-          path: results.xml
+          name: agent-tests
+          path: |
+            evals/runs/ci
+            results.xml
 ```
 
-The `run` step gates the check on its exit code. The `report` and upload steps run
-even on failure (`if: always()`), so a red run still leaves the JUnit file and the
-artifact to read. A JUnit reporter action is optional on top, to surface per-case
-results in the checks UI.
+We tested the evalctl commands on a local machine, not this full workflow.
 
-Note that junit is a raw-output format: it prints the XML itself, so it doesn't
-take `--json` and isn't paginated.
+## What each part does
 
-## When you need each
+- `--fail-on-fail` makes the job fail when a case fails. Without it, evalctl reports
+  the failure but exits 0, and the job passes.
+- `--acknowledge-unsandboxed-runner` is required. It confirms that you know evalctl
+  does not put your agent in a [sandbox](/docs/security/).
+- `if: always()` saves the results even when a case fails.
+- `results.xml` is in JUnit format, which many CI tools can show as a list of tests.
+  It names the case and the check that failed.
+- `evals/runs/ci` is the full result: the agent's output, the changed files and the
+  scores. Download it, and run `evalctl report --run-dir <folder>` to read the report
+  on your own machine.
 
-- **Always:** CI to run the job and gate the branch.
-- **To grade an agent run inside it:** evalctl, as the step that produces the
-  verdict CI acts on.
-- **For per-case results, not one pass/fail:** evalctl's JUnit output plus a test
-  reporter.
-- **For a replayable record of the run:** evalctl's run directory, uploaded as an
-  artifact.
+## Give the agent its API key
 
-## Don't say
+evalctl does not pass all environment variables to your agent. By default, it passes
+only `PATH` and `HOME`. Add the name of the key to `runner.env_allowlist` in the
+suite's `suite.json`.
 
-- Don't say evalctl replaces CI. It runs inside a CI job.
-- Don't say CI can grade an agent run on its own. It gates on an exit code;
-  something has to produce that exit code from the agent's work.
-- Don't say GitHub renders the JUnit file by itself. The exit code gates the
-  check; a reporter step is what turns the XML into per-case annotations.
-- Don't say evalctl needs a service or account to run in CI. It installs with
-  `pip` and needs no model key by default.
+## Before you add this to CI
+
+Your agent makes model calls on each run, so each pull request costs money. An agent
+can also pass one time and fail the next. Start with a few cases that pass reliably on
+your machine.
+
+If you do not have a suite yet, start with the [quickstart](/docs/quickstart/).
 
 ## See also
 
-- [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
-- [evalctl vs pytest](/docs/comparisons/evalctl-vs-pytest/) — why a passing test
-  suite doesn't tell you what the agent did to make it pass.
-
-## Sources
-
-- evalctl JUnit report (`report --format junit`, shipped in 1.1.0):
-  [Changelog](/docs/changelog/)
-- evalctl replay and portable run directory: [Replay](/docs/replay/)
-- evalctl scorers (what produces the pass/fail):
-  [Scorers and command scorers](/docs/command-scorers/)
-- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
-  [Security and sandboxing](/docs/security/)
+- [evalctl vs pytest](/docs/comparisons/evalctl-vs-pytest/): why passing tests do not show how an agent passed them
+- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/): when to use a fixed check and when to use a judge
+- [evalctl vs Braintrust](/docs/comparisons/evalctl-vs-braintrust/): a hosted platform for experiments on datasets
+- [All comparisons](/docs/comparisons/)

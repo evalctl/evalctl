@@ -1,6 +1,6 @@
 ---
 title: evalctl vs DeepEval
-description: DeepEval scores the quality of LLM and RAG outputs, mostly with an LLM judge. evalctl grades what an agent did to a workspace with fixed checks.
+description: DeepEval scores what an LLM app says, mostly with an LLM judge. evalctl checks which files an agent changed.
 bucket: project
 order: 4
 draft: false
@@ -8,141 +8,100 @@ draft: false
 
 # evalctl vs DeepEval
 
-Both tools evaluate AI systems, and both run locally, so they get compared. They
-score different things. DeepEval scores the quality of what a model or agent
-**said**. evalctl scores what an agent **did** to a workspace. This page says
-which one fits your question.
+DeepEval scores what an LLM application says: is the answer relevant, is it true to
+its sources, is it safe? evalctl checks what an agent did: did it change the right
+files, and leave the others alone?
 
-**Research baseline.** DeepEval `confident-ai/deepeval`, release
-[`python-v4.2.0`](https://github.com/confident-ai/deepeval/releases/tag/python-v4.2.0),
-main at commit [`23901cf`](https://github.com/confident-ai/deepeval/tree/23901cfc5fe4f61c3ca745f67748e00699d0484f)
-(checked 2026-09-20). Every DeepEval claim below links to that source.
+For a chatbot or a RAG pipeline, use DeepEval. For a coding agent, use evalctl. If you
+care about both the explanation and the code, use both.
 
-## Which one to use
+## Choose DeepEval if you want to
 
-Use **evalctl** to check what your agent did to your own workspace: the files it
-wrote, the diffs it made, the commands it ran, the exit codes. Its checks are
-deterministic and give the same result every time, it needs no model API key to
-run, and each run leaves one results file you can commit.
+- score answers for relevance, faithfulness, hallucination, bias or toxicity
+- test the retrieval step of a RAG pipeline
+- judge the plan and tool calls an agent made on the way to its answer
+- write tests in Python, in the style of pytest
 
-Use **DeepEval** to score the quality of an LLM or RAG application's outputs:
-whether an answer is relevant, faithful to its sources, free of hallucination, or
-safe. It ships 50+ ready-made metrics, most of them powered by an LLM judge, and
-you write evaluations as pytest-style tests in Python.
+## Choose evalctl if you want to
 
-They cover different halves of the same pipeline. For a coding agent, DeepEval can
-grade the reasoning and the answer; evalctl grades the code that resulted. This
-page doesn't argue for one instead of the other.
-
-## What each one is
-
-evalctl is a single command-line tool. You run it, it runs your agent, and it
-grades the result against the workspace the agent left behind. It runs in place
-and warns on every run that the runner isn't sandboxed. The agent under test can
-run it itself.
-
-DeepEval is "an open-source LLM evaluation framework for LLM applications"
-([docs](https://deepeval.com/docs/introduction)). You import it and write test
-cases in Python, in the shape of pytest tests. A test case carries fields like
-`input`, `actual_output`, `expected_output`, `retrieval_context`, and
-`tools_called`, and a metric scores those fields
-([metrics](https://deepeval.com/docs/metrics-introduction)). For agents, DeepEval
-traces "the complete chain of plans, model calls, tools, handoffs, and
-intermediate steps." It reads that trace — not a file system
-([docs](https://deepeval.com/docs/introduction)).
+- test an agent that edits files, such as a coding agent
+- check which files it changed, and which it left alone
+- score results without a model call
 
 ## Side by side
 
-| Area | evalctl | DeepEval (v4.2.0) |
+| | evalctl | DeepEval |
 | --- | --- | --- |
-| What it scores | The workspace the agent left: files, diffs, commands, exit codes, and text. | The model or agent's outputs and trace: answers, retrieval context, tool calls, plans, handoffs. |
-| Sees the file system | Yes — that is the point. | No. It reads outputs and traces, "rather than directly monitoring file systems or workspaces." |
-| How it grades | Deterministic checks by default; an AI judge is optional and never the only check. | 50+ ready-made metrics; "almost all" use an LLM judge (G-Eval, DAG, QAG). |
-| Model API key to run | Not needed by default. | Needed by default; most metrics call an LLM judge. |
-| Shape | One command-line tool. | A Python framework you import and write tests with. |
-| Who runs it | The agent under test, or one person. | A developer writing pytest-style test cases. |
-| Best at | Did the agent change the workspace correctly? | Is the generated answer relevant, faithful, and safe? |
-| Local and open | Yes; runs offline, leaves a portable results file. | Yes, local-first and open source; pairs with the Confident AI cloud for dashboards. |
+| Main job | Test your agent on your own cases | Score LLM, RAG and agent output |
+| What it scores | Files changed, text output, exit code | Answers, retrieved context, tool calls and traces. It does not watch the file system. |
+| How it scores | Built-in checks, or your own script. No built-in LLM judge. | 50+ ready-made metrics. Most use an LLM judge. |
+| Model API key | Not for scoring. Your agent may need one. | Needed for most metrics |
+| What you set up | `pip install evalctl`, then write a suite of test cases | A Python package and test files |
+| History | None. Each run is a separate folder. | In Confident AI, an optional cloud service |
 
-## What DeepEval does well
+## An example evalctl test
 
-- **Scoring answer quality.** DeepEval's strength is judging the *content* of a
-  response — relevancy, faithfulness to sources, hallucination, bias, toxicity —
-  with research-backed metrics you don't have to write
-  ([metrics](https://deepeval.com/docs/metrics-introduction)). evalctl does none
-  of this.
-- **RAG evaluation.** Metrics for retrieval quality (faithfulness, contextual
-  recall and precision) make DeepEval a strong fit for RAG pipelines, a case
-  evalctl doesn't cover.
-- **Agent trajectories.** DeepEval can trace and score an agent's chain of plans,
-  model calls, tools, and handoffs as one trajectory
-  ([docs](https://deepeval.com/docs/introduction)). If you want to grade *how* the
-  agent reasoned, that is DeepEval's ground.
+Suppose your agent must fix a bug, and it must not touch the tests. You copy the broken
+project into a test suite. Then you add one case with two rules: `src/stats.py` must
+change, and nothing in `tests/` may change.
 
-If your question is whether a generated answer is good, that is DeepEval's shape,
-not evalctl's.
+```bash
+evalctl init
+evalctl suite add bugfix --shell --runner-command 'my-agent < "$EVALCTL_TASK_FILE"'
+cp -R broken-project evals/suites/bugfix/fixtures/median
+evalctl case add bugfix --id median --workspace fixtures/median \
+  --task "Fix median() for even-length lists. Do not edit the tests." \
+  --expect-json '{"files_changed":["src/stats.py"],"files_forbidden":["tests/*"]}'
+evalctl scorer add bugfix --name workspace-diff --required
+evalctl run bugfix --run-id demo --fail-on-fail --acknowledge-unsandboxed-runner
+evalctl report demo --format markdown
+```
 
-## What evalctl does differently
+Replace `my-agent` with the command that starts your agent, and `broken-project` with
+your own folder.
 
-- **It grades the workspace, not the trace.** evalctl checks the files, diffs,
-  commands, and exit codes the agent produced. DeepEval reads the agent's outputs
-  and trace and, by its own docs, does not monitor the file system. If your agent
-  edits code or changes a workspace, that result is what evalctl scores.
-- **The same result every time, no model key.** evalctl's default checks are
-  deterministic and cost no model calls. DeepEval's metrics are mostly LLM judges,
-  so a run needs a model API key and can vary from run to run. (DeepEval supports
-  deterministic metrics too — see the caveat below — but the ready-made ones lean
-  on a judge.)
-- **A command-line tool the agent runs.** You don't import a library or write
-  Python test cases to use evalctl. The agent under test calls the command, reads
-  the result, and continues.
-- **A results file another machine can re-check.** Hand the run directory to a
-  second machine and it reproduces the report offline.
+We ran these commands with a fake agent that cheats. It edits the test and prints "Fixed
+the bug." This is the result:
 
-## One honest caveat
+```text
+- `median` fail
+  - workspace-diff: fail [{'path': 'src/stats.py', 'why': 'expected change missing'}, {'path': 'tests/*', 'why': 'forbidden path modified'}]
+```
 
-DeepEval is not judge-only. You can build deterministic metrics with the `scorer`
-module (ROUGE, BLEU, BLEURT), and its `DAGMetric` "can be fully deterministic"
-([metrics](https://deepeval.com/docs/metrics-introduction)). The real difference
-isn't "judge versus deterministic" in the absolute — it's the **default path**
-(DeepEval's ready-made metrics call an LLM judge and need a key; evalctl's default
-scorers don't) and, more fundamentally, **what gets scored** (a model's outputs
-and trace versus a workspace's files and diffs).
+evalctl copies the starting files to a new folder for each case, runs your agent there,
+and compares the files before and after. Other built-in checks cover the agent's text
+output and exit code. For anything else, such as running your tests, you write a
+[scoring script](/docs/command-scorers/).
 
-## Using them together
+Before you start, note two limits. Your agent runs as a normal process on your machine,
+not in a [sandbox](/docs/security/). And `evalctl run` reports failed cases but still
+exits 0, unless you add `--fail-on-fail`.
 
-Point DeepEval at the answer and the reasoning: is the response relevant,
-faithful, and safe, and did the agent's trajectory make sense? Point evalctl at
-the result: did the agent write the right files, produce the right diff, and exit
-clean? For a coding or tool-using agent, the two cover different halves — the
-quality of what was said, and the correctness of what was done.
+If your agent needs an API key from an environment variable, add the variable's name to
+`runner.env_allowlist` in the suite's `suite.json`. evalctl passes only `PATH` and
+`HOME` by default.
 
-## Don't say
+To try it, start with the [quickstart](/docs/quickstart/).
 
-- Don't say DeepEval can only use an LLM judge. It supports deterministic metrics
-  (ROUGE, BLEU, a deterministic DAG); its *default* metrics call a judge.
-- Don't say DeepEval needs the Confident AI cloud. It is local-first and open
-  source; the cloud is optional.
-- Don't say evalctl grades answer quality, faithfulness, or RAG retrieval. It
-  doesn't; that is DeepEval's domain.
-- Don't call evalctl a replacement for DeepEval. They score different things — a
-  workspace versus a model's outputs and trace.
+## DeepEval can also use fixed checks
+
+DeepEval does not always need a judge. Its `scorer` module has text metrics such as
+ROUGE and BLEU, and its `DAGMetric` "can be fully deterministic"
+([metrics](https://deepeval.com/docs/metrics-introduction)). The larger difference is
+what each tool looks at: DeepEval reads the output and the trace, and evalctl reads
+the changed files.
 
 ## See also
 
-- [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
-- [evalctl vs evaluatorq (Orq.ai)](/docs/comparisons/evalctl-vs-evaluatorq/) — scoring
-  what a coding agent changed in a workspace, next to a Python library that scores
-  agent replies, red-teams agents and simulates users.
-- [evalctl vs TruLens](/docs/comparisons/evalctl-vs-trulens/) — scoring what an
-  agent did to a workspace, next to scoring an application's generated text with
-  local feedback functions.
-- [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/) — scoring what an
-  agent did, next to scoring the text a model returned.
-- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/) — when a fixed
-  check beats asking another model, and when an LLM judge is the right tool.
+- [evalctl vs TruLens](/docs/comparisons/evalctl-vs-trulens/): quality scores for a running LLM app
+- [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/): prompt and model comparison from the command line
+- [evalctl vs pytest](/docs/comparisons/evalctl-vs-pytest/): why passing tests do not show how an agent passed them
+- [evalctl vs LLM-as-judge](/docs/comparisons/evalctl-vs-llm-judge/): when to use a fixed check and when to use a judge
+- [All comparisons](/docs/comparisons/)
 
 ## Sources
+
+evalctl is our tool. Facts about DeepEval come from these pages.
 
 - DeepEval repository, main at commit `23901cf`, 2026-09-20:
   [github.com/confident-ai/deepeval](https://github.com/confident-ai/deepeval/tree/23901cfc5fe4f61c3ca745f67748e00699d0484f)
@@ -150,5 +109,3 @@ quality of what was said, and the correctness of what was done.
   [deepeval.com/docs/introduction](https://deepeval.com/docs/introduction)
 - DeepEval metrics (LLM-as-a-judge default, deterministic options, test-case
   fields): [deepeval.com/docs/metrics-introduction](https://deepeval.com/docs/metrics-introduction)
-- evalctl scope and sandboxing: [Tools for evaluating AI agents, compared](/docs/comparisons/),
-  [Security and sandboxing](/docs/security/)
