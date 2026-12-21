@@ -1,12 +1,12 @@
 ---
-title: evalctl vs Inspect
+title: evalctl vs Inspect AI
 description: Inspect is a framework for evaluating models and agents across datasets. evalctl is a single CLI the agent drives to check one change.
 bucket: project
 order: 6
 draft: false
 ---
 
-# evalctl vs Inspect
+# evalctl vs Inspect AI
 
 Both tools evaluate AI systems, both run from the command line, and both can
 score with plain checks or a model judge. So they overlap more than most pairs on
@@ -133,7 +133,7 @@ underneath a framework like Inspect, not a replacement for it.
 ## See also
 
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
-- [evalctl vs HUD](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
+- [evalctl vs HUD (hud-python)](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
   your own repo before merge, next to an SDK and platform for building environments
   to evaluate and train agents across models.
 - [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check pointed

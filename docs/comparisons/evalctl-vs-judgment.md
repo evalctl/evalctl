@@ -116,7 +116,7 @@ into test-suite cases.
 - [evalctl vs Langfuse](/docs/comparisons/evalctl-vs-langfuse/) — a local check
   that leaves a committable file, next to an open-source observability platform
   that traces an application and evaluates it.
-- [evalctl vs Patronus](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
+- [evalctl vs Patronus AI](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
   agent did to a workspace, next to a hosted platform whose SDK scores LLM output
   quality with managed and custom evaluators.
 - [evalctl vs GitHub Actions](/docs/comparisons/evalctl-vs-github-actions/) — how

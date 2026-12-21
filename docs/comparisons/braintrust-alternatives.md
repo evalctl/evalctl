@@ -56,7 +56,7 @@ scorers, stored experiments and a dashboard for the team.
 - **Patronus** scores LLM output with managed evaluators that run on Patronus
   infrastructure, such as factual accuracy, hallucination and PII detection, and
   tracks experiments over a dataset. See
-  [evalctl vs Patronus](/docs/comparisons/evalctl-vs-patronus/).
+  [evalctl vs Patronus AI](/docs/comparisons/evalctl-vs-patronus/).
 
 ## Open-source platforms you can host yourself
 
@@ -91,7 +91,7 @@ Braintrust's shared experiment history. Some pair with an optional cloud service
 - **Inspect**, from the UK AI Security Institute, is a Python framework of
   datasets, solvers and scorers. It ships over 200 pre-built evaluations and can
   run tool-using tasks in Docker sandboxes. See
-  [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/).
+  [evalctl vs Inspect AI](/docs/comparisons/evalctl-vs-inspect/).
 
 ## evalctl: a local check for agent changes
 

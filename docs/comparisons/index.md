@@ -69,7 +69,7 @@ not where it is different.
 - [evalctl vs Harbor](/docs/comparisons/evalctl-vs-harbor/) — a local check
   pointed at your own repo, next to a container-based harness for benchmark runs
   at scale.
-- [evalctl vs HUD](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
+- [evalctl vs HUD (hud-python)](/docs/comparisons/evalctl-vs-hud/) — checking an agent change on
   your own repo before merge, next to an SDK and platform for building environments
   to evaluate and train agents across models.
 - [evalctl vs DeepEval](/docs/comparisons/evalctl-vs-deepeval/) — scoring what an
@@ -80,7 +80,7 @@ not where it is different.
   agent replies, red-teams agents and simulates users.
 - [evalctl vs OpenAI Evals](/docs/comparisons/evalctl-vs-openai-evals/) — a local
   check on your repo, next to grading a model's answers against a dataset.
-- [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
+- [evalctl vs Inspect AI](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
   agent drives, next to a full framework for running models and agents across
   datasets.
 - [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/) — scoring what an agent did, next to
@@ -99,7 +99,7 @@ not where it is different.
   evaluations and comparable experiments.
 - [Braintrust alternatives](/docs/comparisons/braintrust-alternatives/): hosted,
   self-hosted and local alternatives to Braintrust, sorted by the job you need done.
-- [evalctl vs Patronus](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
+- [evalctl vs Patronus AI](/docs/comparisons/evalctl-vs-patronus/) — scoring what an
   agent did to a workspace, next to a hosted platform whose SDK scores LLM output
   quality with managed and custom evaluators.
 - [evalctl vs Judgment Labs (judgeval)](/docs/comparisons/evalctl-vs-judgment/) — checking

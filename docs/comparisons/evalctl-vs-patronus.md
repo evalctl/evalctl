@@ -1,12 +1,12 @@
 ---
-title: evalctl vs Patronus
+title: evalctl vs Patronus AI
 description: Patronus is a hosted platform whose SDK scores LLM outputs with managed evaluators. evalctl scores what an agent did, with no account or model key.
 bucket: project
 order: 12
 draft: false
 ---
 
-# evalctl vs Patronus
+# evalctl vs Patronus AI
 
 Both tools evaluate AI work, and both let you score a run with a fixed check or an
 AI grader. So people ask which one to pick. They sit at different layers. Patronus

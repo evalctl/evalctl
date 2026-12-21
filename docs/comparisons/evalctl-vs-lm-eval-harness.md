@@ -132,7 +132,7 @@ your repo. One measures the model; the other measures the agent's effect on your
 - [evalctl vs SWE-bench](/docs/comparisons/evalctl-vs-swe-bench/) — a reusable gate
   on your own repo, next to a fixed public benchmark that scores agents on curated
   GitHub issues with their own tests.
-- [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
+- [evalctl vs Inspect AI](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
   agent drives, next to a full framework for running models and agents across
   datasets.
 

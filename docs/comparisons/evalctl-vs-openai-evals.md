@@ -128,7 +128,7 @@ whether the agent acted correctly.
 - [All tool comparisons](/docs/comparisons/) — the full set, and which tool fits which question.
 - [evalctl vs promptfoo](/docs/comparisons/evalctl-vs-promptfoo/) — scoring what an
   agent did, next to scoring the text a model returned.
-- [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
+- [evalctl vs Inspect AI](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
   agent drives, next to a full framework for running models and agents across
   datasets.
 

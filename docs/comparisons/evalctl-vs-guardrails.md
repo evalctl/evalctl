@@ -1,12 +1,12 @@
 ---
-title: evalctl vs Guardrails AI, NeMo Guardrails
+title: evalctl vs Guardrails AI and NeMo Guardrails
 description: Guardrails AI and NeMo Guardrails check LLM inputs and outputs live, in the request path. evalctl scores an agent's finished work after the run.
 bucket: project
 order: 21
 draft: false
 ---
 
-# evalctl vs Guardrails AI, NeMo Guardrails
+# evalctl vs Guardrails AI and NeMo Guardrails
 
 These solve different problems. A guardrail sits in the request path and checks an
 LLM's input or output **while your app is running**, to block or fix a bad

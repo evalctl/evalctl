@@ -1,12 +1,12 @@
 ---
-title: evalctl vs HUD
+title: evalctl vs HUD (hud-python)
 description: HUD builds environments to evaluate and train agents across models, with rewards for RL. evalctl checks an agent change on your own repo before merge.
 bucket: project
 order: 23
 draft: false
 ---
 
-# evalctl vs HUD
+# evalctl vs HUD (hud-python)
 
 Both tools can grade what a coding agent changed, not only what it said. They
 are built for different jobs. HUD packages environments and tasks so you can
@@ -130,7 +130,7 @@ Linux `bwrap`, or Docker, for local runs.
 - [evalctl vs SWE-bench](/docs/comparisons/evalctl-vs-swe-bench/) — a reusable
   gate on your own repo, next to a fixed public benchmark that scores agents on
   curated GitHub issues with their own tests.
-- [evalctl vs Inspect](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
+- [evalctl vs Inspect AI](/docs/comparisons/evalctl-vs-inspect/) — a single CLI the
   agent drives, next to a full framework for running models and agents across
   datasets.
 
