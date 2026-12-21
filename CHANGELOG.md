@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.1.2 - 2026-12-21
+
+Patch release for queued runs. `contract_version` remains `1.1`.
+
 - Security: `run --queue spoolctl` now applies `runner.env_allowlist` to the
   runner, on new and resumed runs. Before, a queued runner received the invoker's
   whole shell environment, including API keys. If a queued runner needs a
