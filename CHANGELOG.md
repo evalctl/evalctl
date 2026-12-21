@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.1.1 - 2026-12-21
+
+Text-only patch release. `contract_version` remains `1.1`.
+
 - Fixed the `suite add` example in the robot guide and in the `E_CASE_INVALID`
   hint. Its double quotes let the shell expand `$EVALCTL_WORKSPACE` before
   evalctl stored the runner. The examples now use single quotes.
