@@ -309,6 +309,13 @@
           "run"
         ]
       },
+      "W_PLAN_BLOCKED": {
+        "class": "warning",
+        "surface": "envelope",
+        "where": [
+          "plan"
+        ]
+      },
       "W_REPLAY_CASE_ABSENT": {
         "class": "warning",
         "surface": "envelope",
@@ -750,7 +757,7 @@
   "errors": [],
   "meta": {
     "contract_version": "1.1",
-    "data_hash": "sha256:28413eb57d0b3e4062db415ecf97eca559396fc80c866975d891eec1dd442a89",
+    "data_hash": "sha256:35ceda66bd51bf46299b58d8d183b338f06c88a704e5d9408ef1d4b4f0d8e65e",
     "elapsed_ms": "<ELAPSED_MS>",
     "request_id": "<REQUEST_ID>",
     "ts_iso": "<TS_ISO>"

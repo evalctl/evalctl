@@ -240,7 +240,7 @@ class EvalctlCliTests(unittest.TestCase):
             caps = self.envelope(["capabilities", "--json"], cwd, extra_env={"PATH": "/nonexistent"})
             self.assertEqual(set(caps), {"ok", "tool_version", "data", "meta", "warnings", "commands", "errors"})
             self.assertTrue(caps["ok"])
-            self.assertEqual(caps["meta"]["data_hash"], "sha256:28413eb57d0b3e4062db415ecf97eca559396fc80c866975d891eec1dd442a89")
+            self.assertEqual(caps["meta"]["data_hash"], "sha256:35ceda66bd51bf46299b58d8d183b338f06c88a704e5d9408ef1d4b4f0d8e65e")
             self.assertEqual(caps["tool_version"], "1.1.3")
             self.assertEqual(caps["data"]["integrations"]["spoolctl"], {"available": False, "planned": False, "minimum_version": "0.4.11", "minimum_contract": 2})
             self.assertIn("durable_runs", caps["data"]["features"])
@@ -314,6 +314,15 @@ class EvalctlCliTests(unittest.TestCase):
             self.assertIn("--inferctl-task TASK", docs.stdout)
             self.assertIn("run --resume", docs.stdout)
             self.assertIn("--queue spoolctl", docs.stdout)
+
+    def test_every_code_in_the_source_is_listed_in_capabilities(self) -> None:
+        used: dict[str, set[str]] = {}
+        for path in sorted((ROOT / "evalctl").glob("*.py")):
+            for code in re.findall(r"""["']([EW]_[A-Z][A-Z_]*)["']""", path.read_text()):
+                used.setdefault(code, set()).add(path.name)
+        self.assertIn("W_PLAN_BLOCKED", used)
+        missing = {code: sorted(files) for code, files in used.items() if code not in static_contract.CODE_REGISTRY}
+        self.assertEqual(missing, {})
 
     def test_contract_version_is_a_dotted_string_matching_capabilities(self) -> None:
         # The field that tells a consumer what the contract is must itself agree
@@ -1745,6 +1754,7 @@ class EvalctlCliTests(unittest.TestCase):
                 # would be refused, so the plan must say so as data.
                 blocked = self.envelope(["plan", "--resume", "held", "--json"], cwd)
                 self.assertEqual(blocked["data"]["run"]["mode"], "blocked")
+                self.assertIn("W_PLAN_BLOCKED", {w["code"] for w in blocked["warnings"]})
                 blocked_actions = {c["id"]: c["action"] for c in blocked["data"]["cases"]}
                 self.assertEqual(blocked_actions["cr-pass"], "blocked")
                 blocker = blocked["data"]["blocked_by_external"]

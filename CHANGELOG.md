@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `evalctl capabilities` now lists `W_PLAN_BLOCKED`. `evalctl plan` already
+  returned this warning, but the list did not include it.
+
 ## 1.1.3 - 2026-12-21
 
 Patch release for queued runs. `contract_version` remains `1.1`.
